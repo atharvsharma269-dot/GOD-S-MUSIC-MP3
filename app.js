@@ -51,37 +51,43 @@ function initSlotBooking() {
     if (submitBtn) submitBtn.disabled = true;
     status.textContent = 'Sending slot request...';
 
+    const subject = encodeURIComponent(`Studio Slot Booking - ${name} (${date} ${time})`);
+    const mailBody = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nService: ${service}\nDate: ${date}\nTime: ${time}\n\nSubmitted from GOD'S MUSIC MP3 website.`
+    );
+    const mailtoHref = `mailto:editornitt07@gmail.com?subject=${subject}&body=${mailBody}`;
+
+    const appendMailLink = (label) => {
+      const mailLink = document.createElement('a');
+      mailLink.href = mailtoHref;
+      mailLink.className = 'slot-status-link';
+      mailLink.textContent = label;
+      status.appendChild(mailLink);
+    };
+
     try {
       const res = await fetch('/api/book-slot', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, service, date, time }),
       });
-      const payload = await res.json();
+      const payload = await res.json().catch(() => ({}));
       if (!res.ok) {
-        status.textContent = payload.error || 'Could not submit slot request.';
+        status.textContent = `${payload.error || 'Could not reach booking API.'} `;
+        appendMailLink('Send via Mail app');
         return;
       }
-
-      const subject = encodeURIComponent(`Studio Slot Booking - ${name} (${date} ${time})`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nService: ${service}\nDate: ${date}\nTime: ${time}\n\nSubmitted from GOD'S MUSIC MP3 website.`
-      );
-      const mailtoHref = `mailto:editornitt07@gmail.com?subject=${subject}&body=${body}`;
 
       if (payload.emailForwarded) {
         status.textContent = `Slot request sent to editornitt07@gmail.com for ${date} at ${time}. `;
       } else {
         status.textContent = `Slot saved for ${date} at ${time}. Click to send via your Mail app: `;
       }
-      const mailLink = document.createElement('a');
-      mailLink.href = mailtoHref;
-      mailLink.className = 'slot-status-link';
-      mailLink.textContent = 'Send via Mail app';
-      status.appendChild(mailLink);
+      appendMailLink('Send via Mail app');
       form.reset();
     } catch {
-      status.textContent = 'Network error while booking slot. Please try again.';
+      status.textContent = 'Could not reach server. ';
+      appendMailLink('Send directly via Mail app');
     } finally {
       if (submitBtn) submitBtn.disabled = false;
     }
