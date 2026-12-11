@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOD’S MUSIC MP3: Release Manager</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Agdasima:wght@700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="admin.js"></script>
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <div class="container admin-topbar-inner">
+      <a href="/" class="brand-back">← Back to Studio Site</a>
+      <button type="button" class="theme-toggle-plain" data-logout hidden>Log Out</button>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <!-- Login View -->
+    <section class="admin-card admin-login" data-login-view>
+      <p class="about-eyebrow">Studio Access</p>
+      <h1 class="admin-title">Release Manager</h1>
+      <p class="measure">Sign in to publish, schedule, or archive music video announcements.</p>
+
+      <form class="admin-form" data-login-form>
+        <label class="field">
+          <span>Admin Password</span>
+          <input type="password" name="password" required autocomplete="current-password" placeholder="Enter admin password" />
+        </label>
+        <button type="submit" class="btn-primary btn-full">Sign In</button>
+        <p class="form-status" role="status" aria-live="polite" data-login-status></p>
+      </form>
+    </section>
+
+    <!-- Dashboard View -->
+    <section class="admin-dashboard" data-dashboard-view hidden>
+      <div class="admin-grid">
+        <div class="admin-card">
+          <p class="about-eyebrow">Announcement Editor</p>
+          <h2 class="admin-heading" data-editor-heading>New Music Release</h2>
+
+          <form class="admin-form" data-release-form novalidate>
+            <input type="hidden" name="id" value="" />
+
+            <label class="field">
+              <span>Video Title</span>
+              <input type="text" name="title" required placeholder="Track or music video title" />
+            </label>
+
+            <label class="field">
+              <span>Artist Name</span>
+              <input type="text" name="artist" required placeholder="e.g. Nikk Pramod" />
+            </label>
+
+            <div class="admin-row">
+              <label class="field">
+                <span>Release Status</span>
+                <select name="status" required>
+                  <option value="UPCOMING">UPCOMING</option>
+                  <option value="ANNOUNCED">ANNOUNCED</option>
+                  <option value="OUT NOW">OUT NOW</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Genre</span>
+                <select name="genre" required>
+                  <option value="Hindi">Hindi</option>
+                  <option value="Punjabi">Punjabi</option>
+                  <option value="Teasers">Teasers</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="admin-row">
+              <label class="field">
+                <span>Release Date</span>
+                <input type="date" name="releaseDate" />
+              </label>
+
+              <label class="field">
+                <span>Duration (optional)</span>
+                <input type="text" name="duration" placeholder="e.g. 4:18" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>YouTube Video URL</span>
+              <input type="url" name="youtubeUrl" placeholder="https://www.youtube.com/watch?v=..." />
+            </label>
+
+            <label class="field">
+              <span>Trailer / Teaser YouTube URL (optional)</span>
+              <input type="url" name="trailerUrl" placeholder="https://www.youtube.com/watch?v=..." />
+            </label>
+
+            <label class="field">
+              <span>Poster Image URL (or upload below)</span>
+              <input type="text" name="posterUrl" placeholder="images/hero-studio.jpg or https://..." />
+            </label>
+
+            <label class="field">
+              <span>Upload Poster Image (PNG, JPG, WEBP)</span>
+              <input type="file" name="posterFile" accept="image/png,image/jpeg,image/webp" data-poster-file />
+            </label>
+
+            <label class="field">
+              <span>Description</span>
+              <textarea name="description" rows="3" placeholder="Short release note or credits"></textarea>
+            </label>
+
+            <label class="admin-checkbox">
+              <input type="checkbox" name="published" checked />
+              <span>Publish immediately on homepage</span>
+            </label>
+
+            <div class="admin-actions">
+              <button type="submit" class="btn-primary">Save Release</button>
+              <button type="button" class="btn-secondary" data-reset-form>Clear</button>
+            </div>
+            <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <p class="about-eyebrow">Catalog &amp; Archive</p>
+          <h2 class="admin-heading">All Releases</h2>
+          <p class="measure">Published announcements update the homepage automatically. Older releases move to the archive.</p>
+          <ul class="admin-list" data-admin-list></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

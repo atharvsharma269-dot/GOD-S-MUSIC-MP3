@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+data/admin.json
+data/bookings.json
+node_modules/
+uploads/
