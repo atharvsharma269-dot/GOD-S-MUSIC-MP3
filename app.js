@@ -228,8 +228,11 @@ function initScrollExpand() {
 
   const applyProgress = (inst, p) => {
     const e = smoothstep(0, 1, p);
-    const w = config.startWidth + (100 - config.startWidth) * e;
-    const h = config.startHeight + (100 - config.startHeight) * e;
+    const isMobile = window.innerWidth < 680;
+    const startW = isMobile ? 84 : config.startWidth;
+    const startH = isMobile ? 46 : config.startHeight;
+    const w = startW + (100 - startW) * e;
+    const h = startH + (100 - startH) * e;
     const ix = Math.max(0, (100 - w) / 2);
     const iy = Math.max(0, (100 - h) / 2);
     const r = config.startRadius + (config.endRadius - config.startRadius) * e;
