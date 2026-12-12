@@ -201,15 +201,34 @@ a {
   transform: translateY(-1px);
 }
 
-.book-slot-btn {
+.slot-cta-block {
   position: fixed;
-  top: 1rem;
+  top: 0.72rem;
   right: 1rem;
   z-index: 150;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.28rem;
+  transition: opacity 0.45s var(--ease);
+}
+
+.slot-heading {
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.78rem;
+  line-height: 1;
+  color: #f3efe9;
+  white-space: nowrap;
+}
+
+.book-slot-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.56rem 1.05rem;
+  padding: 0.52rem 1.05rem;
   border-radius: 6px;
   border: 1px solid #B85D19;
   background: #B85D19;
@@ -219,14 +238,71 @@ a {
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease), opacity 0.45s var(--ease);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.specular-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    90px circle at var(--spec-x, 50%) var(--spec-y, 50%),
+    rgba(255, 245, 230, 0.45),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease);
+}
+
+.specular-btn::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -60%;
+  width: 45%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.36),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.specular-btn:hover::before,
+.specular-btn:focus-visible::before {
+  opacity: 1;
+}
+
+.specular-btn:hover::after {
+  transform: translateX(360%) skewX(-18deg);
+  transition: transform 0.65s var(--ease);
+}
+
+.specular-btn:active {
+  transform: scale(0.98);
+}
+
+.specular-btn-label {
+  position: relative;
+  z-index: 1;
 }
 
 .book-slot-btn:hover,
 .book-slot-btn:focus-visible {
   background: #cc6a20;
   border-color: #cc6a20;
-  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 6px 18px rgba(184, 93, 25, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specular-btn::before,
+  .specular-btn::after {
+    display: none;
+  }
 }
 
 /* Slot Booking Modal (same studio theme) */
@@ -312,6 +388,10 @@ a {
 @media (max-width: 560px) {
   .slot-datetime-row {
     grid-template-columns: 1fr;
+  }
+
+  .slot-heading {
+    display: none;
   }
 
   .book-slot-btn {
@@ -680,7 +760,7 @@ body.is-medallion-intro .site-header {
   z-index: 405;
 }
 
-body.is-medallion-intro .book-slot-btn {
+body.is-medallion-intro .slot-cta-block {
   z-index: 406;
 }
 
@@ -688,7 +768,7 @@ body.is-medallion-intro .hero-bg,
 body.is-medallion-intro .hero-scrim,
 body.is-medallion-intro .hero-copy,
 body.is-medallion-intro .site-header,
-body.is-medallion-intro .book-slot-btn {
+body.is-medallion-intro .slot-cta-block {
   opacity: 0;
   pointer-events: none;
 }
@@ -2431,9 +2511,9 @@ body.is-medallion-intro .book-slot-btn {
 }
 
 /* Responsive */
-@media (max-width: 1480px) {
+@media (max-width: 1600px) {
   .header-inner {
-    padding-right: 9.5rem;
+    padding-right: 13.5rem;
   }
 }
 

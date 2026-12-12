@@ -2,6 +2,24 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
   import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js');
 }
 
+function initSpecularButtons() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const buttons = document.querySelectorAll('[data-specular-btn]');
+  for (const btn of buttons) {
+    btn.addEventListener('pointermove', (event) => {
+      const rect = btn.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 100;
+      const y = ((event.clientY - rect.top) / rect.height) * 100;
+      btn.style.setProperty('--spec-x', `${x.toFixed(1)}%`);
+      btn.style.setProperty('--spec-y', `${y.toFixed(1)}%`);
+    });
+    btn.addEventListener('pointerleave', () => {
+      btn.style.removeProperty('--spec-x');
+      btn.style.removeProperty('--spec-y');
+    });
+  }
+}
+
 function initSlotBooking() {
   const modal = document.querySelector('[data-slot-modal]');
   const openBtns = document.querySelectorAll('[data-slot-open]');
@@ -842,6 +860,7 @@ function initDynamicReleases() {
   refresh();
 }
 
+initSpecularButtons();
 initSlotBooking();
 initMagnets();
 initDynamicReleases();
