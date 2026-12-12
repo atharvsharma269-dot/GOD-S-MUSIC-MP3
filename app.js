@@ -1037,12 +1037,46 @@ function initCircularCarousel() {
   if (!reduceMotion) kick();
 }
 
+function initAccordionGallery() {
+  const gallery = document.querySelector('[data-accordion-gallery]');
+  if (!gallery) return;
+  const items = Array.from(gallery.querySelectorAll('.acc-gallery-item'));
+  if (!items.length) return;
+
+  const activate = (idx) => {
+    items.forEach((item, i) => {
+      const active = i === idx;
+      item.classList.toggle('is-active', active);
+      item.setAttribute('aria-selected', String(active));
+    });
+  };
+
+  items.forEach((item, i) => {
+    item.addEventListener('click', () => activate(i));
+    item.addEventListener('pointerenter', () => {
+      if (window.matchMedia('(hover: hover)').matches) activate(i);
+    });
+  });
+
+  gallery.addEventListener('keydown', (event) => {
+    const current = items.findIndex((el) => el.classList.contains('is-active'));
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      activate((current + 1) % items.length);
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      activate((current - 1 + items.length) % items.length);
+    }
+  });
+}
+
 initSpecularButtons();
 initSlotBooking();
 initMagnets();
 initDynamicReleases();
 initServiceAccordion();
 initScrollExpand();
+initAccordionGallery();
 initCircularCarousel();
 initFooterYear();
 initOverlayMenu();

@@ -2815,3 +2815,162 @@ body.is-medallion-intro .slot-cta-block {
     transition: none;
   }
 }
+
+/* Instruments AccordionGallery (@react-bits/AccordionGallery-JS-CSS) */
+.accordion-gallery {
+  display: flex;
+  gap: 0.75rem;
+  height: clamp(320px, 44vh, 430px);
+  width: 100%;
+}
+
+.acc-gallery-item {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(243, 239, 233, 0.18);
+  background: #121212;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    flex 0.56s var(--ease),
+    border-color 0.28s var(--ease);
+}
+
+.acc-gallery-item.is-active {
+  flex: 4.2 1 0%;
+  border-color: #c6a56b;
+}
+
+.acc-gallery-item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.65);
+  transform: scale(1.06);
+  transition:
+    transform 0.65s var(--ease),
+    filter 0.45s var(--ease);
+}
+
+.acc-gallery-item.is-active img {
+  filter: brightness(0.92);
+  transform: scale(1);
+}
+
+.acc-gallery-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.9) 8%, rgba(10, 10, 10, 0.35) 55%, rgba(10, 10, 10, 0.2));
+  pointer-events: none;
+}
+
+.acc-gallery-label {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #e9dcc5;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  opacity: 0.92;
+  transition: opacity 0.25s var(--ease), transform 0.35s var(--ease);
+  pointer-events: none;
+}
+
+.acc-gallery-item.is-active .acc-gallery-label {
+  opacity: 0;
+  transform: rotate(180deg) translateY(8px);
+}
+
+.acc-gallery-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.35rem 1.5rem;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition:
+    opacity 0.38s var(--ease) 0.12s,
+    transform 0.45s var(--ease) 0.12s;
+}
+
+.acc-gallery-item.is-active .acc-gallery-content {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.acc-gallery-content .item-index {
+  color: #c6a56b;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.acc-gallery-content h3 {
+  margin: 0.25rem 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.acc-gallery-content p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #e5ddd1;
+  max-width: 46ch;
+}
+
+@media (max-width: 860px) {
+  .accordion-gallery {
+    flex-direction: column;
+    height: 480px;
+  }
+
+  .acc-gallery-item.is-active {
+    flex: 3.4 1 0%;
+  }
+
+  .acc-gallery-label {
+    writing-mode: horizontal-tb;
+    transform: none;
+    top: 50%;
+    bottom: auto;
+    translate: 0 -50%;
+    font-size: 1.1rem;
+  }
+
+  .acc-gallery-item.is-active .acc-gallery-label {
+    transform: translateY(6px);
+  }
+
+  .acc-gallery-content {
+    padding: 1rem 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acc-gallery-item,
+  .acc-gallery-item img,
+  .acc-gallery-label,
+  .acc-gallery-content {
+    transition: none;
+  }
+}
