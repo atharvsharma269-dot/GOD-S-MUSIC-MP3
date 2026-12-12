@@ -2608,13 +2608,12 @@ body.is-medallion-intro .slot-cta-block {
 
 .circular-carousel-stage {
   position: relative;
-  height: clamp(320px, 42vw, 440px);
+  height: clamp(380px, 46vw, 520px);
   perspective: 1200px;
   display: grid;
   place-items: center;
   touch-action: pan-y;
   cursor: grab;
-  overflow: hidden;
 }
 
 .circular-carousel-stage:active {
@@ -2660,7 +2659,7 @@ body.is-medallion-intro .slot-cta-block {
 }
 
 .circular-caption {
-  margin: 1rem auto 0;
+  margin: 1.5rem auto 0;
   text-align: center;
   font-size: 0.94rem;
   font-weight: 600;

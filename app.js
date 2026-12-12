@@ -886,9 +886,10 @@ function initCircularCarousel() {
   let lastX = 0;
   let dragMoved = false;
   let lastReportedIdx = -1;
+  let lastTime = performance.now();
   let rafId = 0;
 
-  const getRadius = () => (window.innerWidth < 680 ? 250 : 375);
+  const getRadius = () => (window.innerWidth < 680 ? 235 : 350);
 
   const placeSlides = () => {
     const r = getRadius();
@@ -931,20 +932,24 @@ function initCircularCarousel() {
     }
   };
 
-  const tick = () => {
+  const tick = (now = performance.now()) => {
+    const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+    lastTime = now;
+
     if (!dragging) {
       if (Math.abs(velocity) > 0.02) {
         targetAngle += velocity;
         velocity *= 0.92;
       } else {
         velocity = 0;
+        if (!reduceMotion) targetAngle -= dt * 10;
       }
     }
     const diff = targetAngle - currentAngle;
     currentAngle += reduceMotion ? diff : diff * 0.14;
     render();
 
-    if (dragging || Math.abs(diff) > 0.05 || Math.abs(velocity) > 0.02) {
+    if (!reduceMotion || dragging || Math.abs(diff) > 0.05 || Math.abs(velocity) > 0.02) {
       rafId = requestAnimationFrame(tick);
     } else {
       currentAngle = targetAngle;
@@ -954,6 +959,7 @@ function initCircularCarousel() {
   };
 
   const kick = () => {
+    lastTime = performance.now();
     if (!rafId) rafId = requestAnimationFrame(tick);
   };
 
@@ -1025,6 +1031,7 @@ function initCircularCarousel() {
 
   placeSlides();
   render();
+  if (!reduceMotion) kick();
 }
 
 initSpecularButtons();
