@@ -449,8 +449,14 @@ a {
   margin: 0;
   padding: 1.25rem 0 2.5rem;
   border: 0;
-  background: var(--bg);
-  color: var(--ink);
+  background: #0a0a0a;
+  color: #f3efe9;
+  --bg: #0a0a0a;
+  --surface: #121212;
+  --ink: #f3efe9;
+  --muted: #a8a29e;
+  --accent: #c6a56b;
+  --border: rgba(243, 239, 233, 0.14);
   z-index: 200;
   opacity: 0;
   translate: 0 -12px;
@@ -497,6 +503,9 @@ a {
 
 .menu-overlay-top .menu-close {
   display: inline-flex;
+  background: #121212;
+  color: #f3efe9;
+  border-color: rgba(198, 165, 107, 0.45);
 }
 
 .overlay-nav {
@@ -2667,6 +2676,10 @@ body.is-medallion-intro .slot-cta-block {
 
   .circular-slide {
     width: clamp(175px, 50vw, 220px);
+  }
+
+  .scroll-expand__overlay {
+    padding-top: 2.5rem;
   }
 }
 
