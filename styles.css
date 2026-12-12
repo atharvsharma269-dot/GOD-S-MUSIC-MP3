@@ -2608,35 +2608,42 @@ body.is-medallion-intro .slot-cta-block {
 
 .circular-carousel-stage {
   position: relative;
-  height: clamp(340px, 48vw, 490px);
+  height: clamp(320px, 42vw, 440px);
   perspective: 1200px;
-  transform-style: preserve-3d;
+  display: grid;
+  place-items: center;
   touch-action: pan-y;
   cursor: grab;
+  overflow: hidden;
 }
 
 .circular-carousel-stage:active {
   cursor: grabbing;
 }
 
+.circular-ring {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
 .circular-slide {
   position: absolute;
-  left: 50%;
-  top: 50%;
+  left: 0;
+  top: 0;
   margin: 0;
-  width: clamp(230px, 28vw, 340px);
-  aspect-ratio: 3 / 4;
+  width: clamp(190px, 21vw, 250px);
+  aspect-ratio: 1 / 1;
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid rgba(243, 239, 233, 0.16);
+  border: 1px solid rgba(243, 239, 233, 0.18);
   background: #121212;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
-  transform-origin: center;
-  will-change: transform, opacity;
-  transition:
-    transform 0.52s var(--ease),
-    opacity 0.42s var(--ease),
-    border-color 0.25s var(--ease);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  backface-visibility: visible;
+  will-change: opacity, filter, border-color;
+  transition: border-color 0.25s var(--ease);
   cursor: pointer;
 }
 

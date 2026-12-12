@@ -870,78 +870,160 @@ function initCircularCarousel() {
   const captionEl = document.querySelector('[data-circular-caption]');
   if (!root || !stage || !slides.length) return;
 
+  const ring = document.createElement('div');
+  ring.className = 'circular-ring';
+  for (const slide of slides) ring.appendChild(slide);
+  stage.appendChild(ring);
+
   const total = slides.length;
-  let activeIdx = 0;
+  const stepDeg = 360 / total;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let currentAngle = 0;
+  let targetAngle = 0;
+  let velocity = 0;
+  let dragging = false;
+  let lastX = 0;
+  let dragMoved = false;
+  let lastReportedIdx = -1;
+  let rafId = 0;
+
+  const getRadius = () => (window.innerWidth < 680 ? 250 : 375);
+
+  const placeSlides = () => {
+    const r = getRadius();
+    slides.forEach((slide, i) => {
+      const theta = i * stepDeg;
+      slide.style.transform = `translate(-50%, -50%) rotateY(${theta}deg) translateZ(${r}px)`;
+    });
+  };
 
   const render = () => {
-    const isMobile = window.innerWidth < 680;
-    const radiusX = isMobile ? 155 : 260;
-    const radiusZ = isMobile ? 110 : 185;
+    ring.style.transform = `rotateX(-8deg) rotateY(${currentAngle.toFixed(2)}deg)`;
+
+    let bestIdx = 0;
+    let bestCos = -2;
 
     slides.forEach((slide, i) => {
-      let delta = i - activeIdx;
-      if (delta > total / 2) delta -= total;
-      if (delta < -total / 2) delta += total;
-
-      const abs = Math.abs(delta);
-      const angle = (delta / total) * Math.PI * 2;
-      const x = Math.sin(angle) * radiusX * 1.45;
-      const z = (Math.cos(angle) - 1) * radiusZ;
-      const rotY = delta * -22;
-      const scale = Math.max(0.64, 1 - abs * 0.14);
-      const opacity = abs > 2 ? 0 : Math.max(0.28, 1 - abs * 0.28);
-
-      slide.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), -50%, ${z.toFixed(1)}px) rotateY(${rotY}deg) scale(${scale.toFixed(3)})`;
-      slide.style.opacity = String(opacity);
-      slide.style.zIndex = String(20 - abs);
-      slide.style.pointerEvents = abs > 2 ? 'none' : 'auto';
-      slide.classList.toggle('is-active', delta === 0);
+      const worldDeg = i * stepDeg + currentAngle;
+      const rad = (worldDeg * Math.PI) / 180;
+      const cos = Math.cos(rad);
+      if (cos > bestCos) {
+        bestCos = cos;
+        bestIdx = i;
+      }
+      const frontness = (cos + 1) / 2;
+      const brightness = 0.35 + frontness * 0.65;
+      const opacity = 0.38 + frontness * 0.62;
+      slide.style.opacity = opacity.toFixed(3);
+      slide.style.filter = `brightness(${brightness.toFixed(3)})`;
+      slide.classList.toggle('is-active', cos > 0.92);
     });
 
-    if (counterEl) {
-      counterEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
-    }
-    if (captionEl) {
-      captionEl.textContent = slides[activeIdx]?.getAttribute('data-caption') || '';
+    if (bestIdx !== lastReportedIdx) {
+      lastReportedIdx = bestIdx;
+      if (counterEl) {
+        counterEl.textContent = `${String(bestIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      }
+      if (captionEl) {
+        captionEl.textContent = slides[bestIdx]?.getAttribute('data-caption') || '';
+      }
     }
   };
 
-  const stepTo = (next) => {
-    activeIdx = ((next % total) + total) % total;
+  const tick = () => {
+    if (!dragging) {
+      if (Math.abs(velocity) > 0.02) {
+        targetAngle += velocity;
+        velocity *= 0.92;
+      } else {
+        velocity = 0;
+      }
+    }
+    const diff = targetAngle - currentAngle;
+    currentAngle += reduceMotion ? diff : diff * 0.14;
     render();
+
+    if (dragging || Math.abs(diff) > 0.05 || Math.abs(velocity) > 0.02) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      currentAngle = targetAngle;
+      render();
+      rafId = 0;
+    }
   };
+
+  const kick = () => {
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  };
+
+  const stepBy = (dir) => {
+    velocity = 0;
+    targetAngle -= dir * stepDeg;
+    kick();
+  };
+
+  prevBtn?.addEventListener('click', () => stepBy(-1));
+  nextBtn?.addEventListener('click', () => stepBy(1));
 
   slides.forEach((slide, i) => {
-    slide.addEventListener('click', () => stepTo(i));
+    slide.addEventListener('click', () => {
+      if (dragMoved) return;
+      velocity = 0;
+      const desired = -i * stepDeg;
+      let delta = ((desired - targetAngle + 180) % 360 + 360) % 360 - 180;
+      targetAngle += delta;
+      kick();
+    });
   });
-  prevBtn?.addEventListener('click', () => stepTo(activeIdx - 1));
-  nextBtn?.addEventListener('click', () => stepTo(activeIdx + 1));
 
   root.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowRight') {
       event.preventDefault();
-      stepTo(activeIdx + 1);
+      stepBy(1);
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      stepTo(activeIdx - 1);
+      stepBy(-1);
     }
   });
 
-  let dragStartX = null;
   stage.addEventListener('pointerdown', (event) => {
-    dragStartX = event.clientX;
-  });
-  stage.addEventListener('pointerup', (event) => {
-    if (dragStartX === null) return;
-    const dx = event.clientX - dragStartX;
-    dragStartX = null;
-    if (Math.abs(dx) > 36) stepTo(activeIdx + (dx < 0 ? 1 : -1));
-  });
-  stage.addEventListener('pointercancel', () => {
-    dragStartX = null;
+    dragging = true;
+    dragMoved = false;
+    velocity = 0;
+    lastX = event.clientX;
+    stage.setPointerCapture?.(event.pointerId);
+    kick();
   });
 
-  window.addEventListener('resize', render, { passive: true });
+  stage.addEventListener('pointermove', (event) => {
+    if (!dragging) return;
+    const dx = event.clientX - lastX;
+    lastX = event.clientX;
+    if (Math.abs(dx) > 1.5) dragMoved = true;
+    const deltaDeg = dx * 0.32;
+    targetAngle += deltaDeg;
+    velocity = deltaDeg * 0.85;
+  });
+
+  const endDrag = () => {
+    dragging = false;
+    kick();
+  };
+
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  window.addEventListener(
+    'resize',
+    () => {
+      placeSlides();
+      render();
+    },
+    { passive: true }
+  );
+
+  placeSlides();
   render();
 }
 
