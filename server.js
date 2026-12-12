@@ -391,7 +391,7 @@ function mergeReleasesWithYouTube(manualReleases, ytUploads) {
   return [...manualReleases, ...extraUploads];
 }
 
-function sendViaGmailSmtp({ name, email, service, date, time }) {
+function sendViaGmailSmtp({ name, email, phone, service, date, time }) {
   const pass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
   if (!pass) return Promise.resolve(false);
   const user = STUDIO_BOOKING_EMAIL;
@@ -439,6 +439,7 @@ function sendViaGmailSmtp({ name, email, service, date, time }) {
           '',
           `Name: ${name}`,
           `Email: ${email}`,
+          `Phone: ${phone}`,
           `Service: ${service}`,
           `Date: ${date}`,
           `Time: ${time}`,
@@ -467,18 +468,20 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req, 32 * 1024);
       const name = String(body.name || '').trim().slice(0, 120);
       const email = String(body.email || '').trim().slice(0, 160);
+      const phone = String(body.phone || '').trim().slice(0, 24);
       const service = String(body.service || '').trim().slice(0, 160);
       const date = String(body.date || '').trim().slice(0, 20);
       const time = String(body.time || '').trim().slice(0, 20);
 
-      if (!name || !email || !email.includes('@') || !service || !date || !time) {
-        return sendJson(res, 400, { error: 'Name, valid email, service, date, and time are required.' });
+      if (!name || !email || !email.includes('@') || !phone || !service || !date || !time) {
+        return sendJson(res, 400, { error: 'Name, valid email, phone, service, date, and time are required.' });
       }
 
       const booking = {
         id: `slot-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
         name,
         email,
+        phone,
         service,
         date,
         time,
@@ -492,7 +495,7 @@ const server = http.createServer(async (req, res) => {
       existing.unshift(booking);
       fs.writeFileSync(BOOKINGS_FILE, JSON.stringify(existing, null, 2), 'utf8');
 
-      const emailForwarded = await sendViaGmailSmtp({ name, email, service, date, time });
+      const emailForwarded = await sendViaGmailSmtp({ name, email, phone, service, date, time });
       return sendJson(res, 201, { ok: true, booking, emailForwarded });
     } catch (err) {
       return sendJson(res, 400, { error: err.message });

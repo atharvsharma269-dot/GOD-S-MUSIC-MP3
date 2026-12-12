@@ -2,7 +2,7 @@ const tls = require('tls');
 
 const STUDIO_BOOKING_EMAIL = 'editornitt07@gmail.com';
 
-function sendViaGmailSmtp({ name, email, service, date, time }) {
+function sendViaGmailSmtp({ name, email, phone, service, date, time }) {
   const pass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
   if (!pass) return Promise.resolve(false);
   const user = STUDIO_BOOKING_EMAIL;
@@ -50,6 +50,7 @@ function sendViaGmailSmtp({ name, email, service, date, time }) {
           '',
           `Name: ${name}`,
           `Email: ${email}`,
+          `Phone: ${phone}`,
           `Service: ${service}`,
           `Date: ${date}`,
           `Time: ${time}`,
@@ -70,15 +71,16 @@ module.exports = async function handler(req, res) {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
     const name = String(body.name || '').trim().slice(0, 120);
     const email = String(body.email || '').trim().slice(0, 160);
+    const phone = String(body.phone || '').trim().slice(0, 24);
     const service = String(body.service || '').trim().slice(0, 160);
     const date = String(body.date || '').trim().slice(0, 20);
     const time = String(body.time || '').trim().slice(0, 20);
 
-    if (!name || !email || !email.includes('@') || !service || !date || !time) {
-      return res.status(400).json({ error: 'Name, valid email, service, date, and time are required.' });
+    if (!name || !email || !email.includes('@') || !phone || !service || !date || !time) {
+      return res.status(400).json({ error: 'Name, valid email, phone, service, date, and time are required.' });
     }
 
-    let emailForwarded = await sendViaGmailSmtp({ name, email, service, date, time });
+    let emailForwarded = await sendViaGmailSmtp({ name, email, phone, service, date, time });
     if (!emailForwarded && req.headers.host && !req.headers.host.includes('localhost')) {
       try {
         const origin = `https://${req.headers.host}`;
@@ -96,6 +98,7 @@ module.exports = async function handler(req, res) {
             email,
             Name: name,
             Email: email,
+            Phone: phone,
             Service: service,
             Date: date,
             Time: time,
@@ -113,7 +116,7 @@ module.exports = async function handler(req, res) {
 
     return res.status(201).json({
       ok: true,
-      booking: { name, email, service, date, time, to: STUDIO_BOOKING_EMAIL },
+      booking: { name, email, phone, service, date, time, to: STUDIO_BOOKING_EMAIL },
       emailForwarded,
     });
   } catch (err) {

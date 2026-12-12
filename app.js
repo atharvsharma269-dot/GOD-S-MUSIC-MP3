@@ -38,56 +38,63 @@ function initSlotBooking() {
     const data = new FormData(form);
     const name = String(data.get('name') || '').trim();
     const email = String(data.get('email') || '').trim();
+    const phone = String(data.get('phone') || '').trim();
     const service = String(data.get('service') || '').trim();
     const date = String(data.get('date') || '').trim();
     const time = String(data.get('time') || '').trim();
 
-    if (!name || !email || !email.includes('@') || !service || !date || !time) {
-      status.textContent = 'Please fill in your name, valid email, service, slot date, and time.';
+    if (!name || !email || !email.includes('@') || !phone || !service || !date || !time) {
+      status.textContent = 'Please fill in your name, valid email, phone number, service, date, and time.';
       return;
     }
 
     const submitBtn = form.querySelector('button[type="submit"]');
     if (submitBtn) submitBtn.disabled = true;
-    status.textContent = 'Sending slot request...';
-
-    const subject = encodeURIComponent(`Studio Slot Booking - ${name} (${date} ${time})`);
-    const mailBody = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nService: ${service}\nDate: ${date}\nTime: ${time}\n\nSubmitted from GOD'S MUSIC MP3 website.`
-    );
-    const mailtoHref = `mailto:editornitt07@gmail.com?subject=${subject}&body=${mailBody}`;
-
-    const appendMailLink = (label) => {
-      const mailLink = document.createElement('a');
-      mailLink.href = mailtoHref;
-      mailLink.className = 'slot-status-link';
-      mailLink.textContent = label;
-      status.appendChild(mailLink);
-    };
+    status.textContent = 'Booking slot...';
 
     try {
       const res = await fetch('/api/book-slot', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, service, date, time }),
+        body: JSON.stringify({ name, email, phone, service, date, time }),
       });
       const payload = await res.json().catch(() => ({}));
       if (!res.ok) {
-        status.textContent = `${payload.error || 'Could not reach booking API.'} `;
-        appendMailLink('Send via Mail app');
+        status.textContent = payload.error || 'Could not submit slot request.';
         return;
       }
 
-      if (payload.emailForwarded) {
-        status.textContent = `Slot request sent to editornitt07@gmail.com for ${date} at ${time}. `;
-      } else {
-        status.textContent = `Slot saved for ${date} at ${time}. Click to send via your Mail app: `;
+      let emailSent = Boolean(payload.emailForwarded);
+      if (!emailSent && window.location.protocol === 'https:') {
+        try {
+          const fsRes = await fetch('https://formsubmit.co/ajax/editornitt07@gmail.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              _subject: `New Studio Slot Booking: ${name} (${date} ${time})`,
+              _replyto: email,
+              email,
+              Name: name,
+              Email: email,
+              Phone: phone,
+              Service: service,
+              Date: date,
+              Time: time,
+            }),
+          });
+          const fsJson = await fsRes.json().catch(() => null);
+          emailSent = Boolean(fsRes.ok && (fsJson?.success === 'true' || fsJson?.success === true));
+        } catch {
+          emailSent = false;
+        }
       }
-      appendMailLink('Send via Mail app');
+
+      status.textContent = emailSent
+        ? `Slot booked for ${date} at ${time}. Sent directly to editornitt07@gmail.com.`
+        : `Slot saved for ${date} at ${time}. Add GMAIL_APP_PASSWORD in .env / Vercel env to auto-send to editornitt07@gmail.com.`;
       form.reset();
     } catch {
-      status.textContent = 'Could not reach server. ';
-      appendMailLink('Send directly via Mail app');
+      status.textContent = 'Could not reach server. Please try again.';
     } finally {
       if (submitBtn) submitBtn.disabled = false;
     }
