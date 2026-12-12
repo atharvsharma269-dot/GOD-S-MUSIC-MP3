@@ -431,6 +431,13 @@ a {
   cursor: pointer;
 }
 
+.menu-trigger {
+  border-radius: 6px;
+  border-color: #c6a56b;
+  background: #c6a56b;
+  color: #14100d;
+}
+
 /* Mobile Popover Menu */
 .menu-overlay {
   position: fixed;
@@ -1324,6 +1331,11 @@ body.is-medallion-intro .slot-cta-block {
 .releases-section .section-intro,
 .releases-section .measure {
   color: #dfd2be;
+}
+
+.releases-section .text-link {
+  color: #c6a56b;
+  border-bottom-color: #c6a56b;
 }
 
 .featured-release {
@@ -2564,17 +2576,29 @@ body.is-medallion-intro .slot-cta-block {
 }
 
 @media (max-width: 680px) {
+  :root {
+    --header-h: 98px;
+  }
+
   .container {
     width: min(1160px, 100% - 1.5rem);
   }
 
-  .header-social-block,
+  .site-header {
+    height: auto;
+    min-height: var(--header-h);
+    background: rgba(10, 10, 10, 0.88);
+    padding: 0.55rem 0;
+  }
+
   .slot-heading {
     display: none;
   }
 
   .header-inner {
-    padding-right: 7.4rem;
+    flex-wrap: wrap;
+    row-gap: 0.42rem;
+    padding-right: 0;
     gap: 0.5rem;
   }
 
@@ -2589,28 +2613,52 @@ body.is-medallion-intro .slot-cta-block {
     height: 26px;
   }
 
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.38rem;
+    border-top: 1px solid rgba(243, 239, 233, 0.12);
+    gap: 0.5rem;
+  }
+
+  .header-social-block {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .social-heading {
+    font-size: 0.78rem;
+  }
+
   .menu-trigger {
-    padding: 0.44rem 0.72rem;
+    padding: 0.42rem 0.78rem;
     font-size: 0.78rem;
   }
 
   .slot-cta-block {
-    top: 0.95rem;
+    top: 0.52rem;
     right: 0.75rem;
   }
 
   .book-slot-btn {
-    padding: 0.46rem 0.78rem;
+    padding: 0.44rem 0.78rem;
     font-size: 0.78rem;
   }
 
   .hero {
-    padding-top: calc(var(--header-h) + 1.5rem);
-    padding-bottom: 2.5rem;
+    padding-top: calc(var(--header-h) + 1rem);
+    padding-bottom: 2rem;
+  }
+
+  .hero-grid {
+    gap: 1.25rem;
   }
 
   .medallion-3d {
-    width: clamp(165px, 48vw, 220px);
+    width: clamp(160px, 44vw, 210px);
   }
 
   .circular-carousel-stage {
