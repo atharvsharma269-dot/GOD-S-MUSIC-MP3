@@ -860,11 +860,97 @@ function initDynamicReleases() {
   refresh();
 }
 
+function initCircularCarousel() {
+  const root = document.querySelector('[data-circular-carousel]');
+  const stage = document.querySelector('[data-circular-stage]');
+  const slides = Array.from(document.querySelectorAll('.circular-slide'));
+  const prevBtn = document.querySelector('[data-circular-prev]');
+  const nextBtn = document.querySelector('[data-circular-next]');
+  const counterEl = document.querySelector('[data-circular-counter]');
+  const captionEl = document.querySelector('[data-circular-caption]');
+  if (!root || !stage || !slides.length) return;
+
+  const total = slides.length;
+  let activeIdx = 0;
+
+  const render = () => {
+    const isMobile = window.innerWidth < 680;
+    const radiusX = isMobile ? 155 : 260;
+    const radiusZ = isMobile ? 110 : 185;
+
+    slides.forEach((slide, i) => {
+      let delta = i - activeIdx;
+      if (delta > total / 2) delta -= total;
+      if (delta < -total / 2) delta += total;
+
+      const abs = Math.abs(delta);
+      const angle = (delta / total) * Math.PI * 2;
+      const x = Math.sin(angle) * radiusX * 1.45;
+      const z = (Math.cos(angle) - 1) * radiusZ;
+      const rotY = delta * -22;
+      const scale = Math.max(0.64, 1 - abs * 0.14);
+      const opacity = abs > 2 ? 0 : Math.max(0.28, 1 - abs * 0.28);
+
+      slide.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), -50%, ${z.toFixed(1)}px) rotateY(${rotY}deg) scale(${scale.toFixed(3)})`;
+      slide.style.opacity = String(opacity);
+      slide.style.zIndex = String(20 - abs);
+      slide.style.pointerEvents = abs > 2 ? 'none' : 'auto';
+      slide.classList.toggle('is-active', delta === 0);
+    });
+
+    if (counterEl) {
+      counterEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    }
+    if (captionEl) {
+      captionEl.textContent = slides[activeIdx]?.getAttribute('data-caption') || '';
+    }
+  };
+
+  const stepTo = (next) => {
+    activeIdx = ((next % total) + total) % total;
+    render();
+  };
+
+  slides.forEach((slide, i) => {
+    slide.addEventListener('click', () => stepTo(i));
+  });
+  prevBtn?.addEventListener('click', () => stepTo(activeIdx - 1));
+  nextBtn?.addEventListener('click', () => stepTo(activeIdx + 1));
+
+  root.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      stepTo(activeIdx + 1);
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      stepTo(activeIdx - 1);
+    }
+  });
+
+  let dragStartX = null;
+  stage.addEventListener('pointerdown', (event) => {
+    dragStartX = event.clientX;
+  });
+  stage.addEventListener('pointerup', (event) => {
+    if (dragStartX === null) return;
+    const dx = event.clientX - dragStartX;
+    dragStartX = null;
+    if (Math.abs(dx) > 36) stepTo(activeIdx + (dx < 0 ? 1 : -1));
+  });
+  stage.addEventListener('pointercancel', () => {
+    dragStartX = null;
+  });
+
+  window.addEventListener('resize', render, { passive: true });
+  render();
+}
+
 initSpecularButtons();
 initSlotBooking();
 initMagnets();
 initDynamicReleases();
 initServiceAccordion();
 initScrollExpand();
+initCircularCarousel();
 initFooterYear();
 initOverlayMenu();
