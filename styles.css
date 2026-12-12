@@ -2191,7 +2191,9 @@ body.is-medallion-intro .slot-cta-block {
 
 /* Services (compact cropped-number accordion rows) */
 #services {
-  background: #0a0a0a;
+  background:
+    linear-gradient(to bottom, rgba(16, 13, 10, 0.42), rgba(16, 13, 10, 0.58)),
+    url("images/videos-bg.jpg") center / cover no-repeat;
   color: #f3efe9;
   --bg: #0a0a0a;
   --surface: #121212;
