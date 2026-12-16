@@ -46,6 +46,64 @@ const MIME = {
 
 const VALID_STATUSES = new Set(['UPCOMING', 'ANNOUNCED', 'OUT NOW']);
 const VALID_GENRES = new Set(['Hindi', 'Punjabi', 'Devotional', 'Teasers']);
+const API_DIR = path.join(ROOT, 'api');
+const TEST_DIR = path.join(ROOT, 'testsprite_tests');
+
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Content-Security-Policy':
+    "default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com data:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://formsubmit.co; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+};
+
+const rateStore = new Map();
+function checkRateLimit(key, maxHits, windowMs) {
+  const now = Date.now();
+  const hits = (rateStore.get(key) || []).filter((t) => now - t < windowMs);
+  if (hits.length >= maxHits) {
+    rateStore.set(key, hits);
+    return false;
+  }
+  hits.push(now);
+  rateStore.set(key, hits);
+  return true;
+}
+
+function getClientIp(req) {
+  const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  return fwd || req.socket?.remoteAddress || 'unknown';
+}
+
+function verifySameOrigin(req) {
+  const origin = req.headers.origin;
+  if (!origin) return true;
+  try {
+    const o = new URL(origin);
+    const host = String(req.headers.host || '').split(':')[0];
+    return o.hostname === host;
+  } catch {
+    return false;
+  }
+}
+
+function stripCrLf(str) {
+  return String(str || '').replace(/[\r\n\0]/g, ' ').trim();
+}
+
+function sanitizePosterUrl(raw) {
+  const s = stripCrLf(raw).slice(0, 300);
+  if (!s) return '';
+  if (/^(\/)?(images|uploads)\/[a-zA-Z0-9._/-]+$/.test(s)) return s;
+  try {
+    const u = new URL(s);
+    if (u.protocol === 'https:' || u.protocol === 'http:') return u.toString();
+  } catch {
+    return '';
+  }
+  return '';
+}
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
@@ -57,7 +115,7 @@ function getOrCreateAdminConfig() {
   if (fs.existsSync(ADMIN_FILE)) {
     return JSON.parse(fs.readFileSync(ADMIN_FILE, 'utf8'));
   }
-  const initialPassword = process.env.STUDIO_ADMIN_PASSWORD || 'nikk-studio-admin';
+  const initialPassword = process.env.STUDIO_ADMIN_PASSWORD || crypto.randomBytes(24).toString('base64url');
   const salt = crypto.randomBytes(16).toString('hex');
   const hash = crypto.scryptSync(initialPassword, salt, 64).toString('hex');
   const secret = crypto.randomBytes(32).toString('hex');
@@ -105,7 +163,11 @@ function parseCookies(req) {
     if (idx === -1) continue;
     const k = part.slice(0, idx).trim();
     const v = part.slice(idx + 1).trim();
-    out[k] = decodeURIComponent(v);
+    try {
+      out[k] = decodeURIComponent(v);
+    } catch {
+      out[k] = v;
+    }
   }
   return out;
 }
@@ -170,7 +232,7 @@ function sanitizeReleaseInput(body, existing = null) {
   const youtubeId = extractYouTubeId(youtubeUrl);
   const trailerUrl = String(body.trailerUrl ?? existing?.trailerUrl ?? '').trim().slice(0, 300);
   const trailerId = extractYouTubeId(trailerUrl);
-  const posterUrl = String(body.posterUrl ?? existing?.posterUrl ?? '').trim().slice(0, 300);
+  const posterUrl = sanitizePosterUrl(body.posterUrl ?? existing?.posterUrl ?? '');
   const published = typeof body.published === 'boolean' ? body.published : Boolean(existing?.published);
 
   return {
@@ -257,6 +319,7 @@ function buildPublicReleasePayload(releases) {
 
 function sendJson(res, status, data, extraHeaders = {}) {
   res.writeHead(status, {
+    ...SECURITY_HEADERS,
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
     ...extraHeaders,
@@ -453,6 +516,20 @@ function sendViaGmailSmtp({ name, email, phone, service, date, time }) {
 
 const server = http.createServer(async (req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
+  const clientIp = getClientIp(req);
+
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, { ...SECURITY_HEADERS });
+    return res.end();
+  }
+
+  if (['POST', 'PUT', 'DELETE'].includes(req.method) && !verifySameOrigin(req)) {
+    return sendJson(res, 403, { error: 'Forbidden origin' });
+  }
+
+  if (urlPath.startsWith('/api/') && !checkRateLimit(`api:${clientIp}`, 120, 60 * 1000)) {
+    return sendJson(res, 429, { error: 'Too many requests. Please slow down.' }, { 'Retry-After': '60' });
+  }
 
   // Public Releases API (merges manual releases + 30-min cached YouTube uploads)
   if (req.method === 'GET' && urlPath === '/api/releases') {
@@ -464,17 +541,27 @@ const server = http.createServer(async (req, res) => {
 
   // Public Slot Booking API -> forwards to editornitt07@gmail.com & saves locally
   if (req.method === 'POST' && urlPath === '/api/book-slot') {
+    if (!checkRateLimit(`slot:${clientIp}`, 10, 15 * 60 * 1000)) {
+      return sendJson(res, 429, { error: 'Too many booking attempts. Please wait a few minutes.' }, { 'Retry-After': '900' });
+    }
     try {
       const body = await readJsonBody(req, 32 * 1024);
-      const name = String(body.name || '').trim().slice(0, 120);
-      const email = String(body.email || '').trim().slice(0, 160);
-      const phone = String(body.phone || '').trim().slice(0, 24);
-      const service = String(body.service || '').trim().slice(0, 160);
-      const date = String(body.date || '').trim().slice(0, 20);
-      const time = String(body.time || '').trim().slice(0, 20);
+      const name = stripCrLf(body.name).slice(0, 120);
+      const email = stripCrLf(body.email).slice(0, 160);
+      const phone = stripCrLf(body.phone).slice(0, 24);
+      const service = stripCrLf(body.service).slice(0, 160);
+      const date = stripCrLf(body.date).slice(0, 20);
+      const time = stripCrLf(body.time).slice(0, 20);
 
-      if (!name || !email || !email.includes('@') || !phone || !service || !date || !time) {
-        return sendJson(res, 400, { error: 'Name, valid email, phone, service, date, and time are required.' });
+      if (
+        !name ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        !/^[+\d\s()-]{7,24}$/.test(phone) ||
+        !service ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+        !/^\d{2}:\d{2}$/.test(time)
+      ) {
+        return sendJson(res, 400, { error: 'Please provide valid name, email, phone, service, date, and time.' });
       }
 
       const booking = {
@@ -508,20 +595,33 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === 'POST' && urlPath === '/api/admin/login') {
+    if (!checkRateLimit(`login:${clientIp}`, 5, 15 * 60 * 1000)) {
+      return sendJson(
+        res,
+        429,
+        { error: 'Too many failed login attempts. Try again in 15 minutes.' },
+        { 'Retry-After': '900', 'X-Robots-Tag': 'noindex, nofollow' }
+      );
+    }
     try {
       const body = await readJsonBody(req, 16 * 1024);
       if (!verifyPassword(body.password)) {
-        return sendJson(res, 401, { error: 'Invalid password' });
+        return sendJson(res, 401, { error: 'Invalid password' }, { 'X-Robots-Tag': 'noindex, nofollow' });
       }
       const token = signToken({ role: 'admin', exp: Date.now() + 7 * 24 * 60 * 60 * 1000 });
+      const isHttps = req.headers['x-forwarded-proto'] === 'https';
+      const cookieFlags = `HttpOnly; Path=/; SameSite=Strict; Max-Age=604800${isHttps ? '; Secure' : ''}`;
       return sendJson(
         res,
         200,
         { authenticated: true },
-        { 'Set-Cookie': `studio_session=${encodeURIComponent(token)}; HttpOnly; Path=/; SameSite=Strict; Max-Age=604800` }
+        {
+          'Set-Cookie': `studio_session=${encodeURIComponent(token)}; ${cookieFlags}`,
+          'X-Robots-Tag': 'noindex, nofollow',
+        }
       );
-    } catch (err) {
-      return sendJson(res, 400, { error: err.message });
+    } catch {
+      return sendJson(res, 400, { error: 'Invalid request' }, { 'X-Robots-Tag': 'noindex, nofollow' });
     }
   }
 
@@ -631,21 +731,36 @@ const server = http.createServer(async (req, res) => {
   let relPath = urlPath === '/' ? '/index.html' : urlPath;
   const safePath = path.normalize(relPath).replace(/^(\.\.[/\\])+/, '');
   const filePath = path.join(ROOT, safePath);
+  const relSegments = safePath.split(/[/\\]/).filter(Boolean);
+  const hasHiddenSegment = relSegments.some((seg) => seg.startsWith('.'));
+  const blockedFiles = new Set(['server.js', 'vercel.json', 'package.json', 'package-lock.json']);
 
-  if (!filePath.startsWith(ROOT) || filePath.startsWith(DATA_DIR) || path.basename(filePath).startsWith('.env')) {
-    res.writeHead(403);
+  if (
+    !filePath.startsWith(ROOT) ||
+    filePath.startsWith(DATA_DIR) ||
+    filePath.startsWith(API_DIR) ||
+    filePath.startsWith(TEST_DIR) ||
+    hasHiddenSegment ||
+    blockedFiles.has(relSegments[0])
+  ) {
+    res.writeHead(403, SECURITY_HEADERS);
     return res.end('Forbidden');
   }
 
   fs.readFile(filePath, (err, data) => {
     if (err) {
-      res.writeHead(404);
+      res.writeHead(404, SECURITY_HEADERS);
       return res.end('Not found');
     }
     const ext = path.extname(filePath).toLowerCase();
+    const extra = relSegments[0] === 'admin.html' || relSegments[0] === 'admin.js'
+      ? { 'X-Robots-Tag': 'noindex, nofollow' }
+      : {};
     res.writeHead(200, {
+      ...SECURITY_HEADERS,
       'Content-Type': MIME[ext] || 'application/octet-stream',
       'Cache-Control': 'no-store',
+      ...extra,
     });
     res.end(data);
   });

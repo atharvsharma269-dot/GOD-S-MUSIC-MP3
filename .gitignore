@@ -1,6 +1,8 @@
 .env
 .env.*
 !.env.example
+.vscode/
+testsprite_tests/
 data/admin.json
 data/bookings.json
 node_modules/

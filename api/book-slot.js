@@ -1,6 +1,42 @@
 const tls = require('tls');
 
 const STUDIO_BOOKING_EMAIL = 'editornitt07@gmail.com';
+const rateStore = new Map();
+
+function setSecurityHeaders(res) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Cache-Control', 'no-store');
+}
+
+function checkRateLimit(ip, maxHits = 10, windowMs = 15 * 60 * 1000) {
+  const now = Date.now();
+  const hits = (rateStore.get(ip) || []).filter((t) => now - t < windowMs);
+  if (hits.length >= maxHits) {
+    rateStore.set(ip, hits);
+    return false;
+  }
+  hits.push(now);
+  rateStore.set(ip, hits);
+  return true;
+}
+
+function verifySameOrigin(req) {
+  const origin = req.headers.origin;
+  if (!origin) return true;
+  try {
+    const o = new URL(origin);
+    const host = String(req.headers.host || '').split(':')[0];
+    return o.hostname === host;
+  } catch {
+    return false;
+  }
+}
+
+function stripCrLf(str) {
+  return String(str || '').replace(/[\r\n\0]/g, ' ').trim();
+}
 
 function sendViaGmailSmtp({ name, email, phone, service, date, time }) {
   const pass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
@@ -63,21 +99,37 @@ function sendViaGmailSmtp({ name, email, phone, service, date, time }) {
 }
 
 module.exports = async function handler(req, res) {
+  setSecurityHeaders(res);
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+  if (!verifySameOrigin(req)) {
+    return res.status(403).json({ error: 'Forbidden origin' });
+  }
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  if (!checkRateLimit(ip)) {
+    res.setHeader('Retry-After', '900');
+    return res.status(429).json({ error: 'Too many booking attempts. Please wait a few minutes.' });
   }
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-    const name = String(body.name || '').trim().slice(0, 120);
-    const email = String(body.email || '').trim().slice(0, 160);
-    const phone = String(body.phone || '').trim().slice(0, 24);
-    const service = String(body.service || '').trim().slice(0, 160);
-    const date = String(body.date || '').trim().slice(0, 20);
-    const time = String(body.time || '').trim().slice(0, 20);
+    const name = stripCrLf(body.name).slice(0, 120);
+    const email = stripCrLf(body.email).slice(0, 160);
+    const phone = stripCrLf(body.phone).slice(0, 24);
+    const service = stripCrLf(body.service).slice(0, 160);
+    const date = stripCrLf(body.date).slice(0, 20);
+    const time = stripCrLf(body.time).slice(0, 20);
 
-    if (!name || !email || !email.includes('@') || !phone || !service || !date || !time) {
-      return res.status(400).json({ error: 'Name, valid email, phone, service, date, and time are required.' });
+    if (
+      !name ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      !/^[+\d\s()-]{7,24}$/.test(phone) ||
+      !service ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+      !/^\d{2}:\d{2}$/.test(time)
+    ) {
+      return res.status(400).json({ error: 'Please provide valid name, email, phone, service, date, and time.' });
     }
 
     let emailForwarded = await sendViaGmailSmtp({ name, email, phone, service, date, time });
@@ -119,7 +171,7 @@ module.exports = async function handler(req, res) {
       booking: { name, email, phone, service, date, time, to: STUDIO_BOOKING_EMAIL },
       emailForwarded,
     });
-  } catch (err) {
-    return res.status(400).json({ error: err.message || 'Invalid request' });
+  } catch {
+    return res.status(400).json({ error: 'Invalid request' });
   }
 };

@@ -613,23 +613,57 @@ function initDynamicReleases() {
       mediaEl.appendChild(fb);
     }
 
+    const buildPlayIcon = (size) => {
+      const span = document.createElement('span');
+      span.className = 'play-overlay-icon';
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('width', String(size));
+      svg.setAttribute('height', String(size));
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'currentColor');
+      const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+      poly.setAttribute('points', '8,5 19,12 8,19');
+      svg.appendChild(poly);
+      span.appendChild(svg);
+      return span;
+    };
+
     if (embedId && (rel.status === 'OUT NOW' || rel.isTrailerPreview)) {
       const playTrigger = document.createElement('button');
       playTrigger.type = 'button';
       playTrigger.className = 'featured-play-trigger';
       playTrigger.setAttribute('aria-label', `Play ${rel.title}`);
-      playTrigger.innerHTML =
-        '<span class="play-overlay-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg></span>';
+      playTrigger.appendChild(buildPlayIcon(20));
       playTrigger.addEventListener('click', () => openVideoModal(embedId, rel.title));
 
       const ytBadge = document.createElement('a');
       ytBadge.className = 'featured-yt-badge';
-      ytBadge.href = `https://www.youtube.com/watch?v=${embedId}`;
+      ytBadge.href = `https://www.youtube.com/watch?v=${encodeURIComponent(embedId)}`;
       ytBadge.target = '_blank';
       ytBadge.rel = 'noopener noreferrer';
-      ytBadge.innerHTML =
-        '<span>Watch on</span><svg width="20" height="14" viewBox="0 0 24 17" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="16" rx="4" fill="#ff0000"/><polygon points="9.5,5 16.5,8.5 9.5,12" fill="#ffffff"/></svg><strong>YouTube</strong>';
 
+      const watchSpan = document.createElement('span');
+      watchSpan.textContent = 'Watch on';
+      const ytSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      ytSvg.setAttribute('width', '20');
+      ytSvg.setAttribute('height', '14');
+      ytSvg.setAttribute('viewBox', '0 0 24 17');
+      ytSvg.setAttribute('aria-hidden', 'true');
+      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rect.setAttribute('x', '0.5');
+      rect.setAttribute('y', '0.5');
+      rect.setAttribute('width', '23');
+      rect.setAttribute('height', '16');
+      rect.setAttribute('rx', '4');
+      rect.setAttribute('fill', '#ff0000');
+      const tri = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+      tri.setAttribute('points', '9.5,5 16.5,8.5 9.5,12');
+      tri.setAttribute('fill', '#ffffff');
+      ytSvg.append(rect, tri);
+      const ytStrong = document.createElement('strong');
+      ytStrong.textContent = 'YouTube';
+
+      ytBadge.append(watchSpan, ytSvg, ytStrong);
       mediaEl.append(playTrigger, ytBadge);
     }
   };
@@ -677,7 +711,18 @@ function initDynamicReleases() {
     const overlay = document.createElement('div');
     overlay.className = 'play-overlay';
     overlay.setAttribute('aria-hidden', 'true');
-    overlay.innerHTML = '<span class="play-overlay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg></span>';
+    const span = document.createElement('span');
+    span.className = 'play-overlay-icon';
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', '18');
+    svg.setAttribute('height', '18');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'currentColor');
+    const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    poly.setAttribute('points', '8,5 19,12 8,19');
+    svg.appendChild(poly);
+    span.appendChild(svg);
+    overlay.appendChild(span);
     return overlay;
   };
 
