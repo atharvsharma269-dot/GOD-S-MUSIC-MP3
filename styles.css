@@ -2790,7 +2790,7 @@ body.is-medallion-intro .slot-cta-block {
   background: #121212;
   box-shadow:
     0 18px 40px rgba(0, 0, 0, 0.55),
-    0 0 var(--glow-size, 18px) rgba(198, 165, 107, var(--glow-alpha, 0.06));
+    0 0 var(--glow-size, 18px) rgba(var(--slide-glow, 198, 165, 107), var(--glow-alpha, 0.06));
   backface-visibility: visible;
   will-change: opacity, filter, border-color;
   transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
@@ -2798,7 +2798,7 @@ body.is-medallion-intro .slot-cta-block {
 }
 
 .circular-slide.is-active {
-  border-color: rgba(198, 165, 107, 0.72);
+  border-color: rgba(var(--slide-glow, 198, 165, 107), 0.72);
 }
 
 .circular-slide img {

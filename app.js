@@ -899,6 +899,8 @@ function initCircularCarousel() {
     slides.forEach((slide, i) => {
       const theta = i * stepDeg;
       slide.style.transform = `translate(-50%, -50%) rotateY(${theta}deg) translateZ(${r}px)`;
+      const glow = slide.getAttribute('data-glow');
+      if (glow) slide.style.setProperty('--slide-glow', glow);
     });
   };
 
