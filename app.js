@@ -919,8 +919,12 @@ function initCircularCarousel() {
       const frontness = (cos + 1) / 2;
       const brightness = 0.35 + frontness * 0.65;
       const opacity = 0.38 + frontness * 0.62;
+      const glowAlpha = 0.03 + frontness * frontness * 0.24;
+      const glowSize = 10 + frontness * 22;
       slide.style.opacity = opacity.toFixed(3);
       slide.style.filter = `brightness(${brightness.toFixed(3)})`;
+      slide.style.setProperty('--glow-alpha', glowAlpha.toFixed(3));
+      slide.style.setProperty('--glow-size', `${glowSize.toFixed(1)}px`);
       slide.classList.toggle('is-active', cos > 0.92);
     });
 
