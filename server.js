@@ -42,6 +42,8 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
 };
 
 const VALID_STATUSES = new Set(['UPCOMING', 'ANNOUNCED', 'OUT NOW']);
@@ -729,6 +731,8 @@ const server = http.createServer(async (req, res) => {
 
   // Static files
   let relPath = urlPath === '/' ? '/index.html' : urlPath;
+  if (relPath === '/robots.txt') relPath = '/public/robots.txt';
+  if (relPath === '/sitemap.xml') relPath = '/public/sitemap.xml';
   const safePath = path.normalize(relPath).replace(/^(\.\.[/\\])+/, '');
   const filePath = path.join(ROOT, safePath);
   const relSegments = safePath.split(/[/\\]/).filter(Boolean);
