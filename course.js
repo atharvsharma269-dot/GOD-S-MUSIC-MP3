@@ -167,6 +167,13 @@ if (imgEl) {
   imgEl.alt = course.imageAlt;
 }
 
+const decorEl = document.querySelector('[data-c-decor]');
+if (decorEl) {
+  const isMusic = course.id === 'music-production' || course.id === 'song-writing';
+  decorEl.src = isMusic ? 'images/decor/indian-instruments.png' : 'images/decor/cinema-gear.jpg';
+  decorEl.classList.toggle('course-syllabus-decor--photo', !isMusic);
+}
+
 document.querySelectorAll('[data-course-enquire]').forEach((link) => {
   link.setAttribute('href', `index.html?course=${encodeURIComponent(course.title)}#admissions`);
 });

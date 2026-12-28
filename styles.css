@@ -6623,3 +6623,73 @@ body.is-medallion-intro .slot-cta-block {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   Extracted Instrument & Cinema Icons + Course Page Decorative Artwork
+   ========================================================================== */
+.app-tool-img-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  overflow: hidden;
+  background: rgba(24, 15, 6, 0.72);
+  border: 1px solid rgba(240, 169, 41, 0.42);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.app-tool-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.app-tool-img--cover {
+  object-fit: cover;
+}
+
+.app-tool-img--contain {
+  object-fit: contain;
+  padding: 2px;
+}
+
+.course-mod-app-icon .app-tool-img-wrap {
+  border-radius: 16px;
+  background: rgba(18, 11, 4, 0.55);
+  border: 1.5px solid rgba(245, 193, 86, 0.48);
+}
+
+.course-syllabus-head--with-art {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.course-syllabus-decor {
+  width: clamp(110px, 16vw, 185px);
+  height: auto;
+  max-height: 165px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.5));
+  flex-shrink: 0;
+}
+
+.course-syllabus-decor--photo {
+  border-radius: 16px;
+  border: 2px solid rgba(240, 169, 41, 0.42);
+  object-fit: cover;
+  max-height: 145px;
+}
+
+@media (max-width: 680px) {
+  .course-syllabus-head--with-art {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .course-syllabus-decor {
+    width: 140px;
+  }
+}

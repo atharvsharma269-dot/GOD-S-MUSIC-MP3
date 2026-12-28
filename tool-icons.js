@@ -56,6 +56,21 @@ function symbolBadge(bg, border, fg, paths, size) {
   return svg;
 }
 
+function imgBadge(src, size, rounded = true) {
+  const wrap = document.createElement('span');
+  wrap.className = 'app-tool-img-wrap';
+  wrap.style.width = `${size}px`;
+  wrap.style.height = `${size}px`;
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = '';
+  img.setAttribute('aria-hidden', 'true');
+  img.className = rounded ? 'app-tool-img app-tool-img--cover' : 'app-tool-img app-tool-img--contain';
+  img.loading = 'lazy';
+  wrap.appendChild(img);
+  return wrap;
+}
+
 export function createAppToolIcon(name, size = 36) {
   const key = String(name || '').toLowerCase().trim();
 
@@ -171,8 +186,17 @@ export function createAppToolIcon(name, size = 36) {
     return svg;
   }
 
-  // Authentic visual icons for instruments & production craft
-  if (key.includes('harmonium') || key.includes('piano') || key.includes('chord')) {
+  // Authentic extracted image icons for Indian instruments & cinema tools
+  if (key.includes('harmonium')) {
+    return imgBadge('images/decor/icon-harmonium.png', size, false);
+  }
+  if (key.includes('tabla')) {
+    return imgBadge('images/decor/icon-tabla.png', size, false);
+  }
+  if (key.includes('cinema') || key.includes('short film') || key.includes('ad shoot')) {
+    return imgBadge('images/decor/icon-clapper.jpg', size, true);
+  }
+  if (key.includes('piano') || key.includes('chord')) {
     return symbolBadge('#2E1E0B', '#E2BF55', '#F5C156', ['M2 5h20v14H2z', 'M7 5v8', 'M12 5v8', 'M17 5v8'], size);
   }
   if (key.includes('guitar')) {
