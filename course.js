@@ -1,4 +1,5 @@
 import { COURSES } from './courses-data.js';
+import { createAppToolIcon } from './tool-icons.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -86,17 +87,15 @@ if (toolsEl) {
   toolsEl.textContent = '';
   for (const t of course.tools) {
     const chip = document.createElement('div');
-    chip.className = 'cs-tool-chip cs-tool-chip--rich';
+    chip.className = 'cs-tool-chip cs-tool-chip--rich cs-tool-chip--app';
     const iconWrap = document.createElement('span');
-    iconWrap.className = 'cs-tool-icon';
-    iconWrap.appendChild(createToolIcon(t.icon));
+    iconWrap.className = 'cs-tool-app-icon';
+    iconWrap.appendChild(createAppToolIcon(t.name, 34));
     const meta = document.createElement('span');
     meta.className = 'cs-tool-meta';
     const label = document.createElement('strong');
     label.textContent = t.name;
-    const abbr = document.createElement('small');
-    abbr.textContent = t.abbr;
-    meta.append(label, abbr);
+    meta.appendChild(label);
     chip.append(iconWrap, meta);
     toolsEl.appendChild(chip);
   }

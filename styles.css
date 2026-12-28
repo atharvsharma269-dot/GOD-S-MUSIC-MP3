@@ -5240,3 +5240,45 @@ body.is-medallion-intro .slot-cta-block {
 .admissions-desk-pane {
   background: linear-gradient(155deg, #faefd6 0%, #e7c888 58%, #cf952f 100%);
 }
+
+/* ==========================================================================
+   Authentic App-Style Tool Icons (Cards & Course Detail Pages)
+   ========================================================================== */
+.cc-tool--icon {
+  gap: 0.42rem;
+  padding: 0.72rem 0.4rem 0.62rem;
+}
+
+.cc-tool-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  transition: transform 0.22s ease;
+}
+
+.cc-tool--icon:hover .cc-tool-icon-wrap {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.app-tool-svg {
+  display: block;
+  border-radius: 9px;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+}
+
+.cs-tool-chip--app {
+  padding: 0.38rem 0.85rem 0.38rem 0.4rem;
+}
+
+.cs-tool-app-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  flex-shrink: 0;
+}
+
+.cs-tool-chip--app .cs-tool-meta strong {
+  font-size: 0.84rem;
+}

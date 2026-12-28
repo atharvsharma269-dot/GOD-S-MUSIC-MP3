@@ -1,4 +1,5 @@
 import { COURSES } from './courses-data.js';
+import { createAppToolIcon } from './tool-icons.js';
 
 if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
   import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js');
@@ -108,14 +109,14 @@ function initCoursesGrid() {
     tools.className = 'cc-tools';
     for (const tool of course.tools.slice(0, 4)) {
       const tile = document.createElement('div');
-      tile.className = 'cc-tool';
-      const icon = document.createElement('span');
-      icon.className = 'cc-tool-abbr';
-      icon.textContent = tool.abbr;
+      tile.className = 'cc-tool cc-tool--icon';
+      const iconWrap = document.createElement('span');
+      iconWrap.className = 'cc-tool-icon-wrap';
+      iconWrap.appendChild(createAppToolIcon(tool.name, 38));
       const name = document.createElement('span');
       name.className = 'cc-tool-name';
       name.textContent = tool.name;
-      tile.append(icon, name);
+      tile.append(iconWrap, name);
       tools.appendChild(tile);
     }
 
