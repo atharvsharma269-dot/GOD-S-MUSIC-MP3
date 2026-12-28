@@ -6485,3 +6485,141 @@ body.is-medallion-intro .slot-cta-block {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   React Bits PillNav — Rising Circle Fill, Dual-Label Flip & Sliding Active Pill
+   ========================================================================== */
+.raj-filter-bar.pillnav-track {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem;
+  border-radius: 999px;
+  background: rgba(18, 12, 5, 0.88);
+  border: 1px solid rgba(240, 169, 41, 0.38);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  z-index: 4;
+}
+
+.pillnav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f5c156 0%, #d98a16 100%);
+  box-shadow: 0 3px 0 #7a4906, 0 8px 20px rgba(240, 169, 41, 0.34);
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.32s ease;
+}
+
+.raj-chip.pillnav-item {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  padding: 0.58rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #f5ebd6;
+  box-shadow: none;
+  isolation: isolate;
+}
+
+.raj-chip.pillnav-item.is-active {
+  background: transparent;
+  border-color: transparent;
+  color: #1c1206;
+  box-shadow: none;
+}
+
+.pillnav-circle {
+  position: absolute;
+  left: 50%;
+  bottom: -24px;
+  width: 220%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f5c156 0%, #e5a324 100%);
+  transform: translateX(-50%) scale(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.raj-chip.pillnav-item:not(.is-active):hover .pillnav-circle {
+  transform: translateX(-50%) scale(1);
+}
+
+.pillnav-label-stack {
+  position: relative;
+  z-index: 2;
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.pillnav-label {
+  grid-area: 1 / 1;
+  display: block;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pillnav-label--hover {
+  color: #1c1206;
+  transform: translateY(135%);
+}
+
+.raj-chip.pillnav-item:not(.is-active):hover .pillnav-label:not(.pillnav-label--hover) {
+  transform: translateY(-135%);
+}
+
+.raj-chip.pillnav-item:not(.is-active):hover .pillnav-label--hover {
+  transform: translateY(0%);
+}
+
+/* Prevent camel/hut cutouts from overlapping the PillNav bar */
+.courses-head--centered {
+  padding-left: clamp(1.75rem, 6vw, 7.5rem);
+  padding-right: clamp(1.75rem, 6vw, 7.5rem);
+  max-width: 66rem;
+}
+
+.raj-head-cutout {
+  bottom: 12px;
+  z-index: 0;
+}
+
+.raj-head-cutout--left {
+  left: -10px;
+}
+
+.raj-head-cutout--right {
+  right: -10px;
+}
+
+@media (max-width: 900px) {
+  .courses-head--centered {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .raj-filter-bar.pillnav-track {
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillnav-indicator,
+  .pillnav-circle,
+  .pillnav-label {
+    transition: none !important;
+  }
+}

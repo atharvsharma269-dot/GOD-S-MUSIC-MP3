@@ -153,11 +153,50 @@ function initCoursesGrid() {
   });
 
   if (filterBtns.length) {
+    const filterBar = document.querySelector('[data-course-filters]');
+    const indicator = document.createElement('span');
+    indicator.className = 'pillnav-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    if (filterBar) {
+      filterBar.classList.add('pillnav-track');
+      filterBar.prepend(indicator);
+    }
+
+    const moveIndicator = (btn) => {
+      if (!filterBar || !btn) return;
+      const barRect = filterBar.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      indicator.style.width = `${btnRect.width}px`;
+      indicator.style.height = `${btnRect.height}px`;
+      indicator.style.transform = `translate3d(${(btnRect.left - barRect.left).toFixed(1)}px, ${(btnRect.top - barRect.top).toFixed(1)}px, 0)`;
+    };
+
+    filterBtns.forEach((btn) => {
+      const labelText = btn.textContent.trim();
+      btn.classList.add('pillnav-item');
+      btn.textContent = '';
+      const circle = document.createElement('span');
+      circle.className = 'pillnav-circle';
+      circle.setAttribute('aria-hidden', 'true');
+      const stack = document.createElement('span');
+      stack.className = 'pillnav-label-stack';
+      const primary = document.createElement('span');
+      primary.className = 'pillnav-label';
+      primary.textContent = labelText;
+      const hover = document.createElement('span');
+      hover.className = 'pillnav-label pillnav-label--hover';
+      hover.setAttribute('aria-hidden', 'true');
+      hover.textContent = labelText;
+      stack.append(primary, hover);
+      btn.append(circle, stack);
+    });
+
     const cards = Array.from(grid.querySelectorAll('.cc-card'));
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const filter = btn.getAttribute('data-course-filter') || 'all';
         filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        moveIndicator(btn);
         cards.forEach((card) => {
           const cat = card.getAttribute('data-course-cat');
           const show = filter === 'all' || cat === filter;
@@ -165,6 +204,13 @@ function initCoursesGrid() {
         });
       });
     });
+
+    const activeBtn = filterBtns.find((b) => b.classList.contains('is-active')) || filterBtns[0];
+    requestAnimationFrame(() => moveIndicator(activeBtn));
+    window.addEventListener('resize', () => {
+      const current = filterBtns.find((b) => b.classList.contains('is-active')) || filterBtns[0];
+      moveIndicator(current);
+    }, { passive: true });
   }
 }
 
