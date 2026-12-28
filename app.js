@@ -27,6 +27,17 @@ function initCoursesGrid() {
   if (!grid) return;
 
   const admSelect = document.querySelector('[data-adm-course]');
+  const filterBtns = Array.from(document.querySelectorAll('[data-course-filter]'));
+
+  const CATEGORY_MAP = {
+    'music-production': 'music',
+    'song-writing': 'music',
+    'film-making': 'film',
+    'ott-production': 'film',
+    'video-editing': 'editing',
+    'practical-projects': 'projects',
+  };
+
   const pickCourse = (courseTitle) => {
     if (!admSelect) return;
     const match = Array.from(admSelect.options).find((opt) =>
@@ -39,18 +50,19 @@ function initCoursesGrid() {
 
   COURSES.forEach((course, idx) => {
     const card = document.createElement('article');
-    card.className = 'cc-card';
+    card.className = 'cc-card raj-ornate-border';
+    card.setAttribute('data-course-cat', CATEGORY_MAP[course.id] || 'music');
     card.style.setProperty('--cc-delay', `${idx * 70}ms`);
 
     const top = document.createElement('div');
-    top.className = 'cc-top';
+    top.className = 'cc-top cc-top--jharokha';
 
     const topText = document.createElement('div');
     topText.className = 'cc-top-text';
 
     const badge = document.createElement('span');
     badge.className = 'cc-badge';
-    badge.textContent = course.badge;
+    badge.textContent = `✦ ${course.badge} ✦`;
 
     const title = document.createElement('h3');
     title.className = 'cc-title';
@@ -66,7 +78,7 @@ function initCoursesGrid() {
     mediaWrap.className = 'cc-photo-wrap';
 
     const img = document.createElement('img');
-    img.className = 'cc-photo';
+    img.className = 'cc-photo jharokha-arch';
     img.src = course.image;
     img.alt = course.imageAlt;
     img.loading = 'lazy';
@@ -85,7 +97,7 @@ function initCoursesGrid() {
       const mark = document.createElement('span');
       mark.className = 'cc-check-mark';
       mark.setAttribute('aria-hidden', 'true');
-      mark.textContent = '✓';
+      mark.textContent = '✦';
       const txt = document.createElement('span');
       txt.textContent = h;
       li.append(mark, txt);
@@ -138,6 +150,21 @@ function initCoursesGrid() {
     card.append(top, bottom);
     grid.appendChild(card);
   });
+
+  if (filterBtns.length) {
+    const cards = Array.from(grid.querySelectorAll('.cc-card'));
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-course-filter') || 'all';
+        filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-course-cat');
+          const show = filter === 'all' || cat === filter;
+          card.classList.toggle('is-hidden', !show);
+        });
+      });
+    });
+  }
 }
 
 function initAdmissionsForm() {

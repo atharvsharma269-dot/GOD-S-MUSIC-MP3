@@ -4526,3 +4526,412 @@ body.is-medallion-intro .slot-cta-block {
     justify-content: center;
   }
 }
+
+/* ==========================================================================
+   Rajsanskriti Heritage UI Layer — Harmonized to Beige & Obsidian Palette
+   ========================================================================== */
+.raj-heritage-surface,
+.course-page-body {
+  background-color: #141009;
+  background-image:
+    radial-gradient(rgba(198, 165, 107, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.35) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+.raj-divider-line {
+  height: 1px;
+  max-width: 1200px;
+  margin: 0 auto clamp(2rem, 4vw, 3.25rem);
+  background: linear-gradient(90deg, transparent, rgba(226, 191, 85, 0.62), transparent);
+}
+
+.raj-divider-line--bottom {
+  margin: clamp(2.5rem, 4.5vw, 3.75rem) auto 0;
+}
+
+.raj-ornate-border {
+  border: 1px solid rgba(198, 165, 107, 0.45);
+  box-shadow:
+    inset 0 0 0 3px #141009,
+    inset 0 0 0 4px rgba(198, 165, 107, 0.25),
+    0 18px 46px rgba(0, 0, 0, 0.48);
+}
+
+.jharokha-arch {
+  border-top-left-radius: 50% 20%;
+  border-top-right-radius: 50% 20%;
+  border-bottom-left-radius: 0.75rem;
+  border-bottom-right-radius: 0.75rem;
+}
+
+.courses-head--centered {
+  max-width: 52rem;
+  margin: 0 auto clamp(2.2rem, 4vw, 3.25rem);
+  text-align: center;
+}
+
+.raj-crest-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 1rem;
+  border-radius: 999px;
+  background: rgba(20, 16, 9, 0.9);
+  border: 1px solid rgba(226, 191, 85, 0.48);
+  color: #e2bf55;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin: 0 0 1rem;
+}
+
+.raj-royal-heading {
+  font-family: 'Cinzel Decorative', 'Playfair Display', serif !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1.08 !important;
+}
+
+.courses-head .raj-royal-heading {
+  color: #e2bf55;
+  font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+  text-shadow: 0 2px 16px rgba(226, 191, 85, 0.22);
+  margin: 0 0 0.7rem;
+}
+
+.raj-serif-italic {
+  font-family: 'Playfair Display', serif !important;
+  font-style: italic !important;
+  font-weight: 600;
+}
+
+.courses-head .courses-subtitle {
+  font-size: clamp(1.08rem, 2vw, 1.35rem);
+  color: #f5ebd6;
+  margin: 0 0 0.65rem;
+}
+
+.courses-desc {
+  color: rgba(237, 226, 209, 0.74);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  max-width: 40rem;
+  margin: 0 auto 1.6rem;
+}
+
+.raj-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.raj-chip {
+  padding: 0.52rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 191, 85, 0.35);
+  background: rgba(20, 16, 9, 0.78);
+  color: #ede2d1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.raj-chip:hover {
+  border-color: #e2bf55;
+  color: #e2bf55;
+}
+
+.raj-chip.is-active {
+  background: linear-gradient(135deg, #e2bf55 0%, #c69a32 100%);
+  border-color: #e2bf55;
+  color: #161108;
+  box-shadow: 0 3px 0 #7a5c22, 0 8px 18px rgba(226, 191, 85, 0.24);
+}
+
+.cc-card.is-hidden {
+  display: none;
+}
+
+.cc-card.raj-ornate-border {
+  background: #1a140c;
+  padding: 4px;
+}
+
+.cc-top--jharokha {
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  background: linear-gradient(145deg, #f5ebd6 0%, #e1cba4 58%, #c6a56b 100%);
+}
+
+.cc-top--jharokha .cc-title {
+  font-family: 'Cinzel Decorative', 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: #1f1507;
+}
+
+.cc-top--jharokha .cc-tagline {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.94rem;
+  color: rgba(31, 21, 7, 0.85);
+}
+
+.cc-top--jharokha .cc-badge {
+  border-radius: 999px;
+  background: #1f1507;
+  color: #e2bf55;
+  border: 1px solid rgba(226, 191, 85, 0.45);
+}
+
+.cc-photo.jharokha-arch {
+  transform: rotate(0deg);
+  border: 2px solid rgba(31, 21, 7, 0.32);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+.cc-card:hover .cc-photo.jharokha-arch {
+  transform: scale(1.04);
+}
+
+.cc-bottom {
+  background: #1a140c;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+
+.cc-tool {
+  background: rgba(226, 191, 85, 0.07);
+  border: 1px solid rgba(226, 191, 85, 0.24);
+}
+
+.cc-tool-abbr {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: #e2bf55;
+}
+
+.cc-btn {
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.78rem;
+}
+
+.cc-btn--beige,
+.course-enquire-top,
+.adm-submit-btn,
+.batch-btn--beige {
+  background: linear-gradient(135deg, #e2bf55 0%, #c69a32 100%);
+  color: #1c1409;
+  border: 0;
+  box-shadow: 0 4px 0 #7a5c22, 0 8px 20px rgba(226, 191, 85, 0.2);
+}
+
+.cc-btn--beige:hover,
+.course-enquire-top:hover,
+.adm-submit-btn:hover,
+.batch-btn--beige:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #7a5c22, 0 14px 26px rgba(226, 191, 85, 0.32);
+  filter: brightness(1.05);
+}
+
+.cc-btn--outline {
+  border-radius: 18px 4px 18px 4px;
+  border: 1.5px solid rgba(198, 165, 107, 0.55);
+  background: rgba(198, 165, 107, 0.08);
+  color: #f5ebd6;
+}
+
+.cc-btn--outline:hover {
+  background: rgba(198, 165, 107, 0.2);
+  border-color: #e2bf55;
+}
+
+/* Course Detail Page — Heritage Sun & Fort Silhouette */
+.raj-heritage-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1f1507 0%, #2a1d0a 56%, #1a140c 100%);
+  color: #f5ebd6;
+  border-bottom: 1px solid rgba(226, 191, 85, 0.28);
+}
+
+.raj-sun-backdrop {
+  position: absolute;
+  left: 50%;
+  top: -120px;
+  transform: translateX(-50%);
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(245, 224, 152, 0.55) 0%, rgba(226, 191, 85, 0.32) 48%, rgba(198, 165, 107, 0.06) 75%, transparent 100%);
+  box-shadow:
+    0 0 0 16px rgba(226, 191, 85, 0.08),
+    0 0 0 38px rgba(226, 191, 85, 0.04);
+  pointer-events: none;
+}
+
+.raj-fort-silhouette {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(64px, 9vw, 110px);
+  color: rgba(14, 10, 5, 0.72);
+  pointer-events: none;
+}
+
+.raj-heritage-hero .course-hero-grid {
+  position: relative;
+  z-index: 2;
+}
+
+.raj-heritage-hero .course-hero-badge {
+  border-radius: 999px;
+  background: rgba(20, 16, 9, 0.9);
+  border: 1px solid rgba(226, 191, 85, 0.5);
+  color: #e2bf55;
+}
+
+.raj-heritage-hero .course-hero-title {
+  font-size: clamp(2.3rem, 4.8vw, 3.9rem);
+  color: #f5ebd6;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+}
+
+.raj-heritage-hero .course-hero-lead {
+  font-size: clamp(1.06rem, 1.8vw, 1.28rem);
+  color: #e3d3bc;
+}
+
+.raj-heritage-hero .course-cta-primary {
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e2bf55 0%, #c69a32 100%);
+  color: #1c1409;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.82rem;
+  box-shadow: 0 4px 0 #7a5c22, 0 8px 20px rgba(226, 191, 85, 0.25);
+}
+
+.raj-heritage-hero .course-cta-secondary {
+  border-radius: 18px 4px 18px 4px;
+  border: 1.5px solid rgba(226, 191, 85, 0.5);
+  color: #f5ebd6;
+  background: rgba(20, 16, 9, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.82rem;
+}
+
+.raj-heritage-hero .cs-tool-chip {
+  background: rgba(20, 16, 9, 0.72);
+  border: 1px solid rgba(226, 191, 85, 0.35);
+}
+
+.raj-heritage-hero .cs-tool-abbr {
+  color: #e2bf55;
+  font-family: 'Playfair Display', serif;
+}
+
+.raj-heritage-hero .cs-tool-chip small {
+  color: #ede2d1;
+}
+
+.course-hero-media.jharokha-arch {
+  padding: 5px;
+  background: linear-gradient(145deg, #e2bf55 0%, #c6a56b 100%);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+}
+
+.course-hero-media.jharokha-arch img {
+  border: 0;
+  border-top-left-radius: 50% 20%;
+  border-top-right-radius: 50% 20%;
+  border-bottom-left-radius: 0.6rem;
+  border-bottom-right-radius: 0.6rem;
+}
+
+.course-meta-strip {
+  background: #141009;
+  border-bottom: 0;
+  padding: 1.75rem 0;
+}
+
+.course-meta-grid.raj-ornate-border {
+  background: #1f170d;
+  border-radius: 16px;
+  padding: 1.35rem 1.75rem;
+}
+
+.course-syllabus-head h2 {
+  font-family: 'Cinzel Decorative', 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  color: #e2bf55;
+}
+
+.course-mod-card {
+  background: #1a140c;
+  border: 1px solid rgba(198, 165, 107, 0.4);
+  box-shadow: inset 0 0 0 3px #141009, inset 0 0 0 4px rgba(198, 165, 107, 0.2);
+}
+
+.course-mod-code {
+  background: linear-gradient(135deg, #e2bf55 0%, #c69a32 100%);
+  color: #1c1409;
+}
+
+.course-mod-left h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.55rem;
+  letter-spacing: 0.01em;
+}
+
+.course-other-card {
+  background: #1a140c;
+  border: 1px solid rgba(198, 165, 107, 0.35);
+  box-shadow: inset 0 0 0 2px #141009, inset 0 0 0 3px rgba(198, 165, 107, 0.16);
+}
+
+.course-other-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+/* Align Batches & Admissions panes to same heritage warmth */
+.batches-banner,
+.admissions-section {
+  background-color: #141009;
+  background-image:
+    radial-gradient(rgba(198, 165, 107, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.batches-split,
+.admissions-card {
+  border: 1px solid rgba(198, 165, 107, 0.45);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+}
+
+.batch-pane h2,
+.admissions-form-pane h2,
+.admissions-desk-pane h3 {
+  font-family: 'Cinzel Decorative', 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.12;
+}

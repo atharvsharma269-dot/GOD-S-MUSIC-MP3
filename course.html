@@ -12,11 +12,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Agdasima:wght@700&family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,500..700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Agdasima:wght@700&family=Bebas+Neue&family=Cinzel+Decorative:wght@700;900&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,500..700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=3" />
-  <script type="module" src="course.js?v=1"></script>
+  <link rel="stylesheet" href="styles.css?v=4" />
+  <script type="module" src="course.js?v=2"></script>
 </head>
 <body class="course-page-body">
   <header class="course-topbar">
@@ -31,12 +31,16 @@
   </header>
 
   <main>
-    <section class="course-hero">
+    <section class="course-hero raj-heritage-hero">
+      <div class="raj-sun-backdrop" aria-hidden="true"></div>
+      <svg class="raj-fort-silhouette" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+        <path d="M0,120 L0,85 L40,85 L40,65 L65,65 L65,85 L120,85 L120,55 L145,40 L170,55 L170,85 L260,85 L260,72 L300,72 L300,85 L450,85 L450,95 L750,95 L750,75 L820,75 L820,45 L845,30 L870,45 L870,75 L950,75 L950,60 L980,60 L980,82 L1060,82 L1060,50 L1085,35 L1110,50 L1110,82 L1200,82 L1200,120 Z"/>
+      </svg>
       <div class="container course-hero-grid">
         <div class="course-hero-copy">
-          <span class="course-hero-badge" data-c-badge>CERTIFIED COURSE</span>
-          <h1 class="course-hero-title" data-c-title>Course Title</h1>
-          <p class="course-hero-lead" data-c-tagline>Loading syllabus and tools...</p>
+          <span class="course-hero-badge" data-c-badge>✦ CERTIFIED COURSE ✦</span>
+          <h1 class="course-hero-title raj-royal-heading" data-c-title>Course Title</h1>
+          <p class="course-hero-lead raj-serif-italic" data-c-tagline>Loading syllabus and tools...</p>
           <div class="course-hero-actions">
             <a href="index.html#admissions" class="btn-primary course-cta-primary" data-course-enquire>Enquire Now ↗</a>
             <a href="#syllabus" class="course-cta-secondary">View Syllabus ↓</a>
@@ -44,14 +48,15 @@
           <div class="course-hero-tools" data-c-tools></div>
         </div>
 
-        <figure class="course-hero-media">
+        <figure class="course-hero-media jharokha-arch">
           <img data-c-image src="images/hero-studio.jpg" alt="Studio training room" />
         </figure>
       </div>
     </section>
 
     <section class="course-meta-strip" aria-label="Course key details">
-      <div class="container course-meta-grid">
+      <div class="container">
+        <div class="course-meta-grid raj-ornate-border">
         <div>
           <span class="course-meta-label">Duration</span>
           <strong data-c-duration>—</strong>
@@ -67,6 +72,7 @@
         <div>
           <span class="course-meta-label">Studio Access</span>
           <strong data-c-access>—</strong>
+        </div>
         </div>
       </div>
     </section>

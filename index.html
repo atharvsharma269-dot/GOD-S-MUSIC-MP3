@@ -58,11 +58,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Agdasima:wght@700&family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,500..700&family=Dancing+Script:wght@700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Agdasima:wght@700&family=Bebas+Neue&family=Cinzel+Decorative:wght@700;900&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,500..700&family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=3" />
-  <script type="module" src="app.js?v=3"></script>
+  <link rel="stylesheet" href="styles.css?v=4" />
+  <script type="module" src="app.js?v=4"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -615,18 +615,31 @@
       </div>
     </section>
 
-    <section id="academy" class="section courses-section" aria-labelledby="academy-heading">
+    <section id="academy" class="section courses-section raj-heritage-surface" aria-labelledby="academy-heading">
+      <div class="raj-divider-line" aria-hidden="true"></div>
       <div class="container">
-        <div class="courses-head">
-          <p class="eyebrow">God’s Music MP3 Academy · Certified Courses</p>
-          <h2 id="academy-heading">Our Courses</h2>
-          <p class="courses-subtitle">
-            100% guarantee with certified capability. Click <strong>View course</strong> to open the full syllabus, tools, duration, and practical modules on a dedicated page.
+        <div class="courses-head courses-head--centered">
+          <p class="raj-crest-badge"><span>✦</span> God’s Music MP3 Academy · Sikar <span>✦</span></p>
+          <h2 id="academy-heading" class="raj-royal-heading">Our Courses</h2>
+          <p class="courses-subtitle raj-serif-italic">
+            “Where Royal Heritage Meets Modern Cinema, Music &amp; Sound”
           </p>
+          <p class="courses-desc">
+            100% guarantee with certified capability. Choose a track below and click <strong>View course</strong> to open its full syllabus, software tools, and live project roadmap.
+          </p>
+
+          <div class="raj-filter-bar" role="group" aria-label="Filter courses" data-course-filters>
+            <button type="button" class="raj-chip is-active" data-course-filter="all">All Courses</button>
+            <button type="button" class="raj-chip" data-course-filter="music">Music &amp; Songwriting</button>
+            <button type="button" class="raj-chip" data-course-filter="film">Film &amp; OTT</button>
+            <button type="button" class="raj-chip" data-course-filter="editing">Editing &amp; VFX</button>
+            <button type="button" class="raj-chip" data-course-filter="projects">Live Projects</button>
+          </div>
         </div>
 
         <div class="courses-grid" data-courses-grid></div>
       </div>
+      <div class="raj-divider-line raj-divider-line--bottom" aria-hidden="true"></div>
     </section>
 
     <section id="batches" class="batches-banner" aria-label="Upcoming batches and free demo class">
