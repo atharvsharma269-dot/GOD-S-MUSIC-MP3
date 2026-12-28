@@ -15,18 +15,71 @@
     href="https://fonts.googleapis.com/css2?family=Agdasima:wght@700&family=Bebas+Neue&family=Cinzel+Decorative:wght@700;900&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,500..700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=15" />
   <script type="module" src="course.js?v=5"></script>
+  <script type="module" src="card-nav.js?v=1"></script>
 </head>
 <body class="course-page-body">
-  <header class="course-topbar">
-    <div class="container course-topbar-inner">
-      <a href="index.html#academy" class="course-back-link">← All Courses</a>
-      <a href="index.html#hero" class="brand">
-        <img class="brand-logo" src="images/logo.png" alt="God’s Music MP3 logo" width="32" height="32" />
-        <span><span class="brand-gold">GOD’S</span> MUSIC MP3</span>
-      </a>
-      <a href="index.html#admissions" class="course-enquire-top" data-course-enquire>Enquire Now ↗</a>
+  <header class="cardnav-header">
+    <div class="container">
+      <nav class="cardnav" data-cardnav aria-label="Course navigation">
+        <div class="cardnav-top">
+          <button type="button" class="cardnav-toggle" data-cardnav-toggle aria-expanded="false" aria-label="Toggle courses navigation">
+            <span class="cardnav-burger" aria-hidden="true"><span></span><span></span></span>
+            <span data-cardnav-label>Menu</span>
+          </button>
+
+          <a href="index.html#hero" class="brand cardnav-brand">
+            <img class="brand-logo" src="images/logo.png" alt="God’s Music MP3 logo" width="30" height="30" />
+            <span><span class="brand-gold">GOD’S</span> MUSIC MP3</span>
+          </a>
+
+          <a href="index.html#admissions" class="cardnav-cta" data-course-enquire>Enquire Now ↗</a>
+        </div>
+
+        <div class="cardnav-panel">
+          <div class="cardnav-cards">
+            <div class="cardnav-card cardnav-card--teal">
+              <div class="cardnav-card-head">
+                <h3>Courses</h3>
+                <p>Explore every certified track, software tool &amp; syllabus.</p>
+              </div>
+              <div class="cardnav-links">
+                <a class="cardnav-link" href="course.html?id=music-production">↗ Music Production</a>
+                <a class="cardnav-link" href="course.html?id=video-editing">↗ Video Editing &amp; VFX</a>
+                <a class="cardnav-link" href="course.html?id=film-making">↗ Film Making</a>
+                <a class="cardnav-link" href="course.html?id=ott-production">↗ OTT Production</a>
+              </div>
+            </div>
+
+            <div class="cardnav-card cardnav-card--burgundy">
+              <div class="cardnav-card-head">
+                <h3>Academy</h3>
+                <p>Hands-on studio batches, songwriting &amp; live shoots.</p>
+              </div>
+              <div class="cardnav-links">
+                <a class="cardnav-link" href="course.html?id=song-writing">↗ Song Writing</a>
+                <a class="cardnav-link" href="course.html?id=practical-projects">↗ Practical Projects</a>
+                <a class="cardnav-link" href="index.html#academy">↗ All Courses Grid</a>
+                <a class="cardnav-link" href="index.html#batches">↗ Upcoming Batches</a>
+              </div>
+            </div>
+
+            <div class="cardnav-card cardnav-card--forest">
+              <div class="cardnav-card-head">
+                <h3>Admissions</h3>
+                <p>Say hello, visit our Sikar studio, or book a free demo.</p>
+              </div>
+              <div class="cardnav-links">
+                <a class="cardnav-link" href="index.html#admissions" data-course-enquire>↗ Admission Form</a>
+                <a class="cardnav-link" href="tel:+911572470225">↗ +91 1572-470225</a>
+                <a class="cardnav-link" href="mailto:editornitt07@gmail.com">↗ Email Studio</a>
+                <a class="cardnav-link" href="https://youtube.com/@godsmusicmp307?si=8fLaeWFM1rhdTQio" target="_blank" rel="noopener noreferrer">↗ YouTube Channel</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
     </div>
   </header>
 

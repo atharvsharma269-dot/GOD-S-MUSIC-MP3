@@ -61,8 +61,9 @@
     href="https://fonts.googleapis.com/css2?family=Agdasima:wght@700&family=Bebas+Neue&family=Cinzel+Decorative:wght@700;900&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,500..700&family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
   <script type="module" src="app.js?v=7"></script>
+  <script type="module" src="card-nav.js?v=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -637,6 +638,56 @@
 
     <section id="admissions" class="section admissions-section" aria-labelledby="admissions-heading">
       <div class="container">
+        <nav class="cardnav cardnav--inline" data-cardnav aria-label="Quick courses and admissions navigation">
+          <div class="cardnav-top">
+            <button type="button" class="cardnav-toggle" data-cardnav-toggle aria-expanded="false" aria-label="Toggle quick menu">
+              <span class="cardnav-burger" aria-hidden="true"><span></span><span></span></span>
+              <span data-cardnav-label>Menu</span>
+            </button>
+            <span class="cardnav-inline-title">Quick Courses &amp; Admissions</span>
+            <a href="#academy" class="cardnav-cta">All Courses ↗</a>
+          </div>
+          <div class="cardnav-panel">
+            <div class="cardnav-cards">
+              <div class="cardnav-card cardnav-card--teal">
+                <div class="cardnav-card-head">
+                  <h3>Courses</h3>
+                  <p>Open full syllabus, tool icons &amp; Hindi module guides.</p>
+                </div>
+                <div class="cardnav-links">
+                  <a class="cardnav-link" href="course.html?id=music-production">↗ Music Production</a>
+                  <a class="cardnav-link" href="course.html?id=video-editing">↗ Video Editing &amp; VFX</a>
+                  <a class="cardnav-link" href="course.html?id=film-making">↗ Film Making</a>
+                  <a class="cardnav-link" href="course.html?id=ott-production">↗ OTT Production</a>
+                </div>
+              </div>
+              <div class="cardnav-card cardnav-card--burgundy">
+                <div class="cardnav-card-head">
+                  <h3>Craft &amp; Shoots</h3>
+                  <p>Songwriting, composition &amp; live studio projects.</p>
+                </div>
+                <div class="cardnav-links">
+                  <a class="cardnav-link" href="course.html?id=song-writing">↗ Song Writing</a>
+                  <a class="cardnav-link" href="course.html?id=practical-projects">↗ Practical Projects</a>
+                  <a class="cardnav-link" href="#batches">↗ Upcoming Batches</a>
+                </div>
+              </div>
+              <div class="cardnav-card cardnav-card--forest">
+                <div class="cardnav-card-head">
+                  <h3>Contact Desk</h3>
+                  <p>Call, visit, or follow GOD’S MUSIC MP3.</p>
+                </div>
+                <div class="cardnav-links">
+                  <a class="cardnav-link" href="tel:+911572470225">↗ +91 1572-470225</a>
+                  <a class="cardnav-link" href="mailto:editornitt07@gmail.com">↗ Email Studio</a>
+                  <a class="cardnav-link" href="https://www.instagram.com/gods_music_mp3?knvt=MWhrY2xsaGVkNXQyMg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">↗ Instagram</a>
+                  <a class="cardnav-link" href="https://youtube.com/@godsmusicmp307?si=8fLaeWFM1rhdTQio" target="_blank" rel="noopener noreferrer">↗ YouTube</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+
         <div class="admissions-card">
           <div class="admissions-form-pane">
             <span class="adm-eyebrow">GOD’S MUSIC MP3 / SIKAR</span>

@@ -6246,3 +6246,242 @@ body.is-medallion-intro .slot-cta-block {
     display: none;
   }
 }
+
+/* ==========================================================================
+   React Bits CardNav — Expandable 3-Card Floating Nav (Courses & Admissions)
+   ========================================================================== */
+.cardnav-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  padding: 0.85rem 0;
+  background: linear-gradient(180deg, rgba(16, 11, 5, 0.92) 0%, rgba(16, 11, 5, 0) 100%);
+  pointer-events: none;
+}
+
+.cardnav-header .cardnav {
+  pointer-events: auto;
+}
+
+.cardnav {
+  border-radius: 18px;
+  background: rgba(20, 16, 12, 0.94);
+  border: 1px solid rgba(240, 169, 41, 0.34);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cardnav.is-open {
+  border-color: rgba(245, 193, 86, 0.58);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62);
+}
+
+.cardnav--inline {
+  margin-bottom: 1.5rem;
+}
+
+.cardnav-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.62rem 0.72rem 0.62rem 0.9rem;
+}
+
+.cardnav-toggle {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 235, 214, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f5ebd6;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cardnav-toggle:hover {
+  background: rgba(245, 193, 86, 0.12);
+  border-color: rgba(245, 193, 86, 0.45);
+}
+
+.cardnav-burger {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 18px;
+  height: 16px;
+}
+
+.cardnav-burger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: #f5ebd6;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+
+.cardnav.is-open .cardnav-burger span:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.cardnav.is-open .cardnav-burger span:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+.cardnav-brand,
+.cardnav-inline-title {
+  justify-self: center;
+  white-space: nowrap;
+}
+
+.cardnav-inline-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #f5ebd6;
+  letter-spacing: 0.02em;
+}
+
+.cardnav-cta {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.62rem 1.15rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f5c156 0%, #d98a16 100%);
+  color: #1c1206;
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 3px 0 #7a4906;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cardnav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #7a4906, 0 12px 22px rgba(240, 169, 41, 0.28);
+}
+
+.cardnav-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cardnav.is-open .cardnav-panel {
+  grid-template-rows: 1fr;
+}
+
+.cardnav-cards {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0 0.72rem;
+  transition: padding 0.35s ease;
+}
+
+.cardnav.is-open .cardnav-cards {
+  padding: 0.15rem 0.72rem 0.72rem;
+}
+
+.cardnav-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  padding: 1.25rem 1.3rem;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f5ebd6;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cardnav.is-open .cardnav-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cardnav-card--teal {
+  background: linear-gradient(155deg, #19565c 0%, #0e3236 100%);
+  border-color: rgba(82, 209, 200, 0.35);
+}
+
+.cardnav-card--burgundy {
+  background: linear-gradient(155deg, #621f2b 0%, #381018 100%);
+  border-color: rgba(238, 130, 149, 0.35);
+}
+
+.cardnav-card--forest {
+  background: linear-gradient(155deg, #18422f 0%, #0d2419 100%);
+  border-color: rgba(134, 211, 167, 0.35);
+}
+
+.cardnav-card-head h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+  color: #f5ebd6;
+}
+
+.cardnav-card-head p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: rgba(245, 235, 214, 0.78);
+}
+
+.cardnav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.cardnav-link {
+  color: #faefd6;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.cardnav-link:hover {
+  color: #f5c156;
+  transform: translateX(4px);
+}
+
+@media (max-width: 820px) {
+  .cardnav-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .cardnav-top {
+    grid-template-columns: auto 1fr;
+  }
+
+  .cardnav-brand,
+  .cardnav-inline-title {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardnav-panel,
+  .cardnav-card,
+  .cardnav-burger span {
+    transition: none !important;
+  }
+}
