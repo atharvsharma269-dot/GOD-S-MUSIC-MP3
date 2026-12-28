@@ -1296,6 +1296,107 @@ function initAccordionGallery() {
   });
 }
 
+function initMagicBento() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets = document.querySelectorAll(
+    '#academy .cc-card, #academy .courses-head, #batches .batch-pane, #admissions .admissions-form-pane, #admissions .admissions-desk-pane'
+  );
+  const buttons = document.querySelectorAll(
+    '#academy .cc-btn, #academy .raj-chip, #batches .batch-btn, #admissions .adm-tab, #admissions .adm-submit-btn, #admissions .desk-btn'
+  );
+  if (!targets.length) return;
+
+  targets.forEach((card, idx) => {
+    card.classList.add('magic-bento-card');
+    card.style.setProperty('--mb-delay', `${(idx % 6) * 65}ms`);
+
+    if (reduceMotion) {
+      card.classList.add('is-revealed');
+      return;
+    }
+
+    card.addEventListener('pointermove', (event) => {
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const xp = (x / rect.width) * 100;
+      const yp = (y / rect.height) * 100;
+      card.style.setProperty('--glow-x', `${xp.toFixed(1)}%`);
+      card.style.setProperty('--glow-y', `${yp.toFixed(1)}%`);
+      card.style.setProperty('--glow-intensity', '1');
+
+      if (window.matchMedia('(hover: hover)').matches) {
+        const tiltX = ((y / rect.height) - 0.5) * -3.5;
+        const tiltY = ((x / rect.width) - 0.5) * 3.5;
+        card.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
+        card.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
+      }
+    });
+
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--glow-intensity', '0');
+      card.style.setProperty('--tilt-x', '0deg');
+      card.style.setProperty('--tilt-y', '0deg');
+    });
+
+    card.addEventListener('click', (event) => {
+      if (event.target.closest('input, select, textarea')) return;
+      const rect = card.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 1.15;
+      const ripple = document.createElement('span');
+      ripple.className = 'magic-ripple';
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+      card.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+    });
+  });
+
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.1 }
+    );
+    targets.forEach((card) => io.observe(card));
+  } else {
+    targets.forEach((card) => card.classList.add('is-revealed'));
+  }
+
+  buttons.forEach((btn, idx) => {
+    btn.classList.add('magic-btn');
+    btn.style.setProperty('--btn-delay', `${(idx % 6) * 55}ms`);
+
+    if (reduceMotion) return;
+
+    btn.addEventListener('pointermove', (event) => {
+      if (!window.matchMedia('(hover: hover)').matches) return;
+      const rect = btn.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dx = ((event.clientX - rect.left) / rect.width - 0.5) * 8;
+      const dy = ((event.clientY - rect.top) / rect.height - 0.5) * 6;
+      btn.style.setProperty('--mag-x', `${dx.toFixed(1)}px`);
+      btn.style.setProperty('--mag-y', `${dy.toFixed(1)}px`);
+      btn.style.setProperty('--btn-glow-x', `${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
+      btn.style.setProperty('--btn-glow-y', `${(((event.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
+    });
+
+    btn.addEventListener('pointerleave', () => {
+      btn.style.setProperty('--mag-x', '0px');
+      btn.style.setProperty('--mag-y', '0px');
+    });
+  });
+}
+
 initSpecularButtons();
 initMagnets();
 initDynamicReleases();
@@ -1305,5 +1406,6 @@ initAccordionGallery();
 initCircularCarousel();
 initCoursesGrid();
 initAdmissionsForm();
+initMagicBento();
 initFooterYear();
 initOverlayMenu();
