@@ -15,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=Agdasima:wght@700&family=Bebas+Neue&family=Cinzel+Decorative:wght@700;900&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,500..700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
   <script type="module" src="course.js?v=6"></script>
   <script type="module" src="card-nav.js?v=1"></script>
 </head>
@@ -24,10 +24,13 @@
     <div class="container">
       <nav class="cardnav" data-cardnav aria-label="Course navigation">
         <div class="cardnav-top">
-          <button type="button" class="cardnav-toggle" data-cardnav-toggle aria-expanded="false" aria-label="Toggle courses navigation">
-            <span class="cardnav-burger" aria-hidden="true"><span></span><span></span></span>
-            <span data-cardnav-label>Menu</span>
-          </button>
+          <div class="cardnav-left-actions">
+            <a href="index.html#academy" class="cardnav-back-btn" aria-label="Back to All Courses">← Courses</a>
+            <button type="button" class="cardnav-toggle" data-cardnav-toggle aria-expanded="false" aria-label="Toggle courses navigation">
+              <span class="cardnav-burger" aria-hidden="true"><span></span><span></span></span>
+              <span data-cardnav-label>Menu</span>
+            </button>
+          </div>
 
           <a href="index.html#hero" class="brand cardnav-brand">
             <img class="brand-logo" src="images/logo.png" alt="God’s Music MP3 logo" width="30" height="30" />
@@ -166,6 +169,8 @@
       </div>
     </section>
   </main>
+
+  <a href="index.html#academy" class="course-float-back" aria-label="Back to Courses">← Back to Courses</a>
 
   <footer class="site-footer">
     <div class="container footer-inner">
