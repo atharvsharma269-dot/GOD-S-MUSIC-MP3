@@ -5694,3 +5694,195 @@ body.is-medallion-intro .slot-cta-block {
     border-bottom: 1px solid rgba(240, 169, 41, 0.25);
   }
 }
+
+/* ==========================================================================
+   Vibrant Heritage Jewel-Tone Layer: Deep Teal, Olive, Burgundy & Slate
+   ========================================================================== */
+:root {
+  --tone-teal-dark: #0f363a;
+  --tone-teal: #185157;
+  --tone-teal-accent: #52d1c8;
+
+  --tone-burgundy-dark: #381018;
+  --tone-burgundy: #5d1d29;
+  --tone-burgundy-accent: #ee8295;
+
+  --tone-olive-dark: #2a3214;
+  --tone-olive: #475422;
+  --tone-olive-accent: #b6d46f;
+
+  --tone-slate-dark: #161f2d;
+  --tone-slate: #26354a;
+  --tone-slate-accent: #8cbff5;
+}
+
+/* --- #academy Course Cards cycling Deep Teal / Burgundy / Olive / Slate --- */
+.courses-grid .cc-card:nth-child(4n+1) {
+  border-color: rgba(82, 209, 200, 0.42);
+}
+.courses-grid .cc-card:nth-child(4n+1) .cc-top--jharokha {
+  background: linear-gradient(145deg, #1b5c62 0%, #123e42 62%, #0c292c 100%);
+  color: #f5ebd6;
+}
+.courses-grid .cc-card:nth-child(4n+1) .cc-top--jharokha .cc-title { color: #f5ebd6; }
+.courses-grid .cc-card:nth-child(4n+1) .cc-top--jharokha .cc-tagline { color: rgba(245, 235, 214, 0.86); }
+.courses-grid .cc-card:nth-child(4n+1) .cc-badge { background: rgba(10, 32, 34, 0.88); color: var(--tone-teal-accent); border-color: rgba(82, 209, 200, 0.45); }
+.courses-grid .cc-card:nth-child(4n+1) .cc-check-mark { color: var(--tone-teal-accent); }
+
+.courses-grid .cc-card:nth-child(4n+2) {
+  border-color: rgba(238, 130, 149, 0.42);
+}
+.courses-grid .cc-card:nth-child(4n+2) .cc-top--jharokha {
+  background: linear-gradient(145deg, #69212f 0%, #48151f 62%, #2e0d14 100%);
+  color: #f5ebd6;
+}
+.courses-grid .cc-card:nth-child(4n+2) .cc-top--jharokha .cc-title { color: #f5ebd6; }
+.courses-grid .cc-card:nth-child(4n+2) .cc-top--jharokha .cc-tagline { color: rgba(245, 235, 214, 0.86); }
+.courses-grid .cc-card:nth-child(4n+2) .cc-badge { background: rgba(42, 10, 16, 0.88); color: var(--tone-burgundy-accent); border-color: rgba(238, 130, 149, 0.45); }
+.courses-grid .cc-card:nth-child(4n+2) .cc-check-mark { color: var(--tone-burgundy-accent); }
+
+.courses-grid .cc-card:nth-child(4n+3) {
+  border-color: rgba(182, 212, 111, 0.42);
+}
+.courses-grid .cc-card:nth-child(4n+3) .cc-top--jharokha {
+  background: linear-gradient(145deg, #526128 0%, #374119 62%, #232a10 100%);
+  color: #f5ebd6;
+}
+.courses-grid .cc-card:nth-child(4n+3) .cc-top--jharokha .cc-title { color: #f5ebd6; }
+.courses-grid .cc-card:nth-child(4n+3) .cc-top--jharokha .cc-tagline { color: rgba(245, 235, 214, 0.86); }
+.courses-grid .cc-card:nth-child(4n+3) .cc-badge { background: rgba(30, 36, 12, 0.88); color: var(--tone-olive-accent); border-color: rgba(182, 212, 111, 0.45); }
+.courses-grid .cc-card:nth-child(4n+3) .cc-check-mark { color: var(--tone-olive-accent); }
+
+.courses-grid .cc-card:nth-child(4n+4) {
+  border-color: rgba(140, 191, 245, 0.42);
+}
+.courses-grid .cc-card:nth-child(4n+4) .cc-top--jharokha {
+  background: linear-gradient(145deg, #2b3c54 0%, #1d293a 62%, #131b26 100%);
+  color: #f5ebd6;
+}
+.courses-grid .cc-card:nth-child(4n+4) .cc-top--jharokha .cc-title { color: #f5ebd6; }
+.courses-grid .cc-card:nth-child(4n+4) .cc-top--jharokha .cc-tagline { color: rgba(245, 235, 214, 0.86); }
+.courses-grid .cc-card:nth-child(4n+4) .cc-badge { background: rgba(16, 24, 34, 0.88); color: var(--tone-slate-accent); border-color: rgba(140, 191, 245, 0.45); }
+.courses-grid .cc-card:nth-child(4n+4) .cc-check-mark { color: var(--tone-slate-accent); }
+
+/* --- #batches Split Banner: Burgundy + Deep Teal --- */
+.batch-pane--dark {
+  background: linear-gradient(145deg, #5d1d29 0%, #3a1119 100%);
+  color: #f5ebd6;
+}
+.batch-pane--beige {
+  background: linear-gradient(145deg, #185157 0%, #0e3236 100%);
+  color: #f5ebd6;
+}
+.batch-pane--beige h2,
+.batch-pane--beige .batch-eyebrow,
+.batch-pane--beige .batch-note {
+  color: #f5ebd6;
+}
+.batch-pane--beige .batch-btn--dark {
+  background: linear-gradient(135deg, #f5c156 0%, #d98a16 100%);
+  color: #1c1206;
+  box-shadow: 0 4px 0 #7a4906;
+}
+
+/* --- #admissions Split Card: Slate Form + Deep Teal Desk --- */
+.admissions-form-pane {
+  background: linear-gradient(160deg, #1c2738 0%, #131b27 100%);
+}
+.admissions-form-pane .adm-tab.is-active {
+  background: linear-gradient(135deg, #5d1d29 0%, #44131d 100%);
+  color: #f5ebd6;
+  box-shadow: 0 3px 0 #260a10;
+}
+.admissions-desk-pane {
+  background: linear-gradient(160deg, #185157 0%, #0f3539 65%, #0a2528 100%);
+  color: #f5ebd6;
+}
+.admissions-desk-pane h3,
+.admissions-desk-pane .desk-phone,
+.admissions-desk-pane .desk-address p {
+  color: #f5ebd6;
+}
+.admissions-desk-pane .desk-eyebrow,
+.admissions-desk-pane .desk-address a {
+  color: #f5c156;
+}
+.admissions-desk-pane .desk-copy {
+  color: rgba(245, 235, 214, 0.86);
+}
+.admissions-desk-pane .desk-btn--dark {
+  background: linear-gradient(135deg, #f5c156 0%, #d98a16 100%);
+  color: #1c1206;
+}
+.admissions-desk-pane .desk-btn--outline {
+  border-color: rgba(245, 235, 214, 0.42);
+  color: #f5ebd6;
+}
+.admissions-desk-pane .desk-address {
+  border-top-color: rgba(245, 235, 214, 0.22);
+}
+
+/* --- course.html Module Cards cycling Deep Teal / Burgundy / Olive / Slate --- */
+.course-module-blocks .course-mod-card--rich:nth-child(4n+1) {
+  border-color: rgba(82, 209, 200, 0.42);
+  background: #0d2224;
+}
+.course-module-blocks .course-mod-card--rich:nth-child(4n+1) .course-mod-left--panel {
+  background: linear-gradient(180deg, #19565c 0%, #0f363a 100%);
+}
+.course-module-blocks .course-mod-card--rich:nth-child(4n+1) .course-mod-right { background: #0d2224; }
+.course-module-blocks .course-mod-card--rich:nth-child(4n+1) .course-topic-title,
+.course-module-blocks .course-mod-card--rich:nth-child(4n+1) .course-mod-step,
+.course-module-blocks .course-mod-card--rich:nth-child(4n+1) .course-topic-num { color: var(--tone-teal-accent); }
+.course-module-blocks .course-mod-card--rich:nth-child(4n+1) .course-assignment-box { border-left-color: var(--tone-teal-accent); background: #08181a; }
+
+.course-module-blocks .course-mod-card--rich:nth-child(4n+2) {
+  border-color: rgba(238, 130, 149, 0.42);
+  background: #220c11;
+}
+.course-module-blocks .course-mod-card--rich:nth-child(4n+2) .course-mod-left--panel {
+  background: linear-gradient(180deg, #621f2b 0%, #3d121a 100%);
+}
+.course-module-blocks .course-mod-card--rich:nth-child(4n+2) .course-mod-right { background: #220c11; }
+.course-module-blocks .course-mod-card--rich:nth-child(4n+2) .course-topic-title,
+.course-module-blocks .course-mod-card--rich:nth-child(4n+2) .course-mod-step,
+.course-module-blocks .course-mod-card--rich:nth-child(4n+2) .course-topic-num { color: var(--tone-burgundy-accent); }
+.course-module-blocks .course-mod-card--rich:nth-child(4n+2) .course-assignment-box { border-left-color: var(--tone-burgundy-accent); background: #18080c; }
+
+.course-module-blocks .course-mod-card--rich:nth-child(4n+3) {
+  border-color: rgba(182, 212, 111, 0.42);
+  background: #1a200d;
+}
+.course-module-blocks .course-mod-card--rich:nth-child(4n+3) .course-mod-left--panel {
+  background: linear-gradient(180deg, #4b5924 0%, #2f3816 100%);
+}
+.course-module-blocks .course-mod-card--rich:nth-child(4n+3) .course-mod-right { background: #1a200d; }
+.course-module-blocks .course-mod-card--rich:nth-child(4n+3) .course-topic-title,
+.course-module-blocks .course-mod-card--rich:nth-child(4n+3) .course-mod-step,
+.course-module-blocks .course-mod-card--rich:nth-child(4n+3) .course-topic-num { color: var(--tone-olive-accent); }
+.course-module-blocks .course-mod-card--rich:nth-child(4n+3) .course-assignment-box { border-left-color: var(--tone-olive-accent); background: #121609; }
+
+.course-module-blocks .course-mod-card--rich:nth-child(4n+4) {
+  border-color: rgba(140, 191, 245, 0.42);
+  background: #121a26;
+}
+.course-module-blocks .course-mod-card--rich:nth-child(4n+4) .course-mod-left--panel {
+  background: linear-gradient(180deg, #2b3c54 0%, #1a2535 100%);
+}
+.course-module-blocks .course-mod-card--rich:nth-child(4n+4) .course-mod-right { background: #121a26; }
+.course-module-blocks .course-mod-card--rich:nth-child(4n+4) .course-topic-title,
+.course-module-blocks .course-mod-card--rich:nth-child(4n+4) .course-mod-step,
+.course-module-blocks .course-mod-card--rich:nth-child(4n+4) .course-topic-num { color: var(--tone-slate-accent); }
+.course-module-blocks .course-mod-card--rich:nth-child(4n+4) .course-assignment-box { border-left-color: var(--tone-slate-accent); background: #0c121a; }
+
+/* Course Detail Page Other Courses grid accents */
+.course-other-grid .course-other-card:nth-child(4n+1) { border-color: rgba(82, 209, 200, 0.45); background: #0e2427; }
+.course-other-grid .course-other-card:nth-child(4n+2) { border-color: rgba(238, 130, 149, 0.45); background: #260d13; }
+.course-other-grid .course-other-card:nth-child(4n+3) { border-color: rgba(182, 212, 111, 0.45); background: #1c220e; }
+.course-other-grid .course-other-card:nth-child(4n+4) { border-color: rgba(140, 191, 245, 0.45); background: #141d2b; }
+
+/* Course Key Meta Strip subtle slate contrast */
+.course-meta-grid.raj-ornate-border {
+  background: linear-gradient(90deg, #151e2b 0%, #1d1610 50%, #0f2c30 100%);
+  border-color: rgba(240, 169, 41, 0.45);
+}
