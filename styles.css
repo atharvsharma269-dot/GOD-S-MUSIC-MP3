@@ -6772,3 +6772,63 @@ body.is-medallion-intro .slot-cta-block {
     font-size: 0.78rem;
   }
 }
+
+/* ==========================================================================
+   Global Animation Smoothness, GPU Compositing & Button Tap Optimization
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+button,
+a,
+[role="button"],
+[role="tab"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #f5c156;
+  outline-offset: 2px;
+}
+
+.pillnav-indicator,
+.pillnav-circle,
+.pillnav-label,
+.magic-btn,
+.cc-photo,
+.cardnav-card {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.cc-card,
+.cc-btn,
+.raj-chip,
+.cardnav-cta,
+.cardnav-back-btn,
+.cardnav-toggle,
+.course-float-back,
+.desk-social-link,
+.batch-btn,
+.adm-submit-btn {
+  transform: translateZ(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pillnav-indicator,
+  .pillnav-circle,
+  .pillnav-label,
+  .magic-btn,
+  .cc-photo,
+  .cardnav-card {
+    will-change: auto;
+  }
+}

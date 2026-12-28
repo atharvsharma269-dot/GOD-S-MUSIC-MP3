@@ -27,6 +27,12 @@ function initCardNav(root) {
       setOpen(false);
     }
   });
+
+  document.addEventListener('click', (e) => {
+    if (root.classList.contains('is-open') && !root.contains(e.target)) {
+      setOpen(false);
+    }
+  });
 }
 
 document.querySelectorAll('[data-cardnav]').forEach(initCardNav);

@@ -207,9 +207,14 @@ function initCoursesGrid() {
 
     const activeBtn = filterBtns.find((b) => b.classList.contains('is-active')) || filterBtns[0];
     requestAnimationFrame(() => moveIndicator(activeBtn));
+    let resizeRaf = 0;
     window.addEventListener('resize', () => {
-      const current = filterBtns.find((b) => b.classList.contains('is-active')) || filterBtns[0];
-      moveIndicator(current);
+      if (resizeRaf) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        const current = filterBtns.find((b) => b.classList.contains('is-active')) || filterBtns[0];
+        moveIndicator(current);
+      });
     }, { passive: true });
   }
 }
@@ -1344,6 +1349,7 @@ function initAccordionGallery() {
 
 function initMagicBento() {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = window.matchMedia('(hover: hover)').matches;
   const targets = document.querySelectorAll(
     '#academy .cc-card, #academy .courses-head, #batches .batch-pane, #admissions .admissions-form-pane, #admissions .admissions-desk-pane'
   );
@@ -1354,37 +1360,53 @@ function initMagicBento() {
 
   targets.forEach((card, idx) => {
     card.classList.add('magic-bento-card');
-    card.style.setProperty('--mb-delay', `${(idx % 6) * 65}ms`);
+    card.style.setProperty('--mb-delay', `${(idx % 6) * 55}ms`);
 
     if (reduceMotion) {
       card.classList.add('is-revealed');
       return;
     }
 
-    card.addEventListener('pointermove', (event) => {
+    let rafId = 0;
+    let lastEvent = null;
+
+    const flushCard = () => {
+      rafId = 0;
+      if (!lastEvent) return;
       const rect = card.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
+      const x = lastEvent.clientX - rect.left;
+      const y = lastEvent.clientY - rect.top;
       const xp = (x / rect.width) * 100;
       const yp = (y / rect.height) * 100;
       card.style.setProperty('--glow-x', `${xp.toFixed(1)}%`);
       card.style.setProperty('--glow-y', `${yp.toFixed(1)}%`);
       card.style.setProperty('--glow-intensity', '1');
 
-      if (window.matchMedia('(hover: hover)').matches) {
+      if (canHover) {
         const tiltX = ((y / rect.height) - 0.5) * -3.5;
         const tiltY = ((x / rect.width) - 0.5) * 3.5;
         card.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
         card.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
       }
-    });
+    };
+
+    card.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
+      lastEvent = event;
+      if (!rafId) rafId = requestAnimationFrame(flushCard);
+    }, { passive: true });
 
     card.addEventListener('pointerleave', () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastEvent = null;
       card.style.setProperty('--glow-intensity', '0');
       card.style.setProperty('--tilt-x', '0deg');
       card.style.setProperty('--tilt-y', '0deg');
-    });
+    }, { passive: true });
 
     card.addEventListener('click', (event) => {
       if (event.target.closest('input, select, textarea')) return;
@@ -1411,7 +1433,7 @@ function initMagicBento() {
           }
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
     targets.forEach((card) => io.observe(card));
   } else {
@@ -1420,26 +1442,41 @@ function initMagicBento() {
 
   buttons.forEach((btn, idx) => {
     btn.classList.add('magic-btn');
-    btn.style.setProperty('--btn-delay', `${(idx % 6) * 55}ms`);
+    btn.style.setProperty('--btn-delay', `${(idx % 6) * 45}ms`);
 
-    if (reduceMotion) return;
+    if (reduceMotion || !canHover) return;
 
-    btn.addEventListener('pointermove', (event) => {
-      if (!window.matchMedia('(hover: hover)').matches) return;
+    let rafId = 0;
+    let lastEvent = null;
+
+    const flushBtn = () => {
+      rafId = 0;
+      if (!lastEvent) return;
       const rect = btn.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const dx = ((event.clientX - rect.left) / rect.width - 0.5) * 8;
-      const dy = ((event.clientY - rect.top) / rect.height - 0.5) * 6;
+      const dx = ((lastEvent.clientX - rect.left) / rect.width - 0.5) * 8;
+      const dy = ((lastEvent.clientY - rect.top) / rect.height - 0.5) * 6;
       btn.style.setProperty('--mag-x', `${dx.toFixed(1)}px`);
       btn.style.setProperty('--mag-y', `${dy.toFixed(1)}px`);
-      btn.style.setProperty('--btn-glow-x', `${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
-      btn.style.setProperty('--btn-glow-y', `${(((event.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
-    });
+      btn.style.setProperty('--btn-glow-x', `${(((lastEvent.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
+      btn.style.setProperty('--btn-glow-y', `${(((lastEvent.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
+    };
+
+    btn.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
+      lastEvent = event;
+      if (!rafId) rafId = requestAnimationFrame(flushBtn);
+    }, { passive: true });
 
     btn.addEventListener('pointerleave', () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastEvent = null;
       btn.style.setProperty('--mag-x', '0px');
       btn.style.setProperty('--mag-y', '0px');
-    });
+    }, { passive: true });
   });
 }
 
