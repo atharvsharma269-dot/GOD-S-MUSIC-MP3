@@ -5486,3 +5486,49 @@ body.is-medallion-intro .slot-cta-block {
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   Admissions Desk — Vibrant Instagram & YouTube Social Links
+   ========================================================================== */
+.desk-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.35rem;
+}
+
+.desk-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.52rem;
+  padding: 0.5rem 0.9rem 0.5rem 0.55rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #161108;
+  background: rgba(255, 250, 240, 0.76);
+  border: 1px solid rgba(22, 17, 8, 0.18);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.desk-social-link svg {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 5px;
+}
+
+.desk-social-link:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.desk-social-link--ig:hover {
+  border-color: #dc2743;
+}
+
+.desk-social-link--yt:hover {
+  border-color: #ff0000;
+}
