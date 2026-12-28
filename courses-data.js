@@ -9,6 +9,7 @@ export const COURSES = [
     finalProject: 'Complete Original Song Release',
     studioAccess: 'Analog Hardware Mixing + Free Instruments',
     image: 'images/hero-studio.jpg',
+    bgImage: 'images/interior/studio-1.jpg',
     imageAlt: 'Music production desk and analog racks at God’s Music MP3',
     highlights: [
       'Master 6 DAWs: FL Studio, Logic Pro, Ableton, Cubase, Studio One & Pro Tools',
@@ -16,10 +17,17 @@ export const COURSES = [
       'Vocal recording, mic techniques, mixing, mastering & portfolio release',
     ],
     tools: [
-      { abbr: 'FL', name: 'FL Studio' },
-      { abbr: 'LP', name: 'Logic Pro' },
-      { abbr: 'AB', name: 'Ableton' },
-      { abbr: 'PT', name: 'Pro Tools' },
+      { abbr: 'FL', name: 'FL Studio', icon: 'sliders' },
+      { abbr: 'LP', name: 'Logic Pro', icon: 'waveform' },
+      { abbr: 'AB', name: 'Ableton Live', icon: 'grid' },
+      { abbr: 'CU', name: 'Cubase', icon: 'disc' },
+      { abbr: 'S1', name: 'Studio One', icon: 'fader' },
+      { abbr: 'PT', name: 'Pro Tools', icon: 'mic' },
+      { abbr: 'HM', name: 'Harmonium', icon: 'keys' },
+      { abbr: 'PI', name: 'Piano', icon: 'keys' },
+      { abbr: 'GT', name: 'Guitar', icon: 'music' },
+      { abbr: 'TB', name: 'Tabla', icon: 'disc' },
+      { abbr: 'FL', name: 'Flute', icon: 'waveform' },
     ],
     sections: [
       {
@@ -123,6 +131,7 @@ export const COURSES = [
     finalProject: 'Showreel & Brand Campaign Pack',
     studioAccess: 'Color Grading & Post-Production Suite',
     image: 'images/interior/studio-3.jpg',
+    bgImage: 'images/interior/studio-6.jpg',
     imageAlt: 'Video editing and lighting desk at God’s Music MP3',
     highlights: [
       'Edit long YouTube films, music videos, weddings & social reels',
@@ -130,10 +139,14 @@ export const COURSES = [
       'Master cinematic colour grading, sound mixing & vector graphic design',
     ],
     tools: [
-      { abbr: 'Pr', name: 'Premiere Pro' },
-      { abbr: 'Ae', name: 'After Effects' },
-      { abbr: 'Dr', name: 'DaVinci' },
-      { abbr: 'Bl', name: 'Blender' },
+      { abbr: 'Pr', name: 'Premiere Pro', icon: 'film' },
+      { abbr: 'Ae', name: 'After Effects', icon: 'spark' },
+      { abbr: 'Dr', name: 'DaVinci Resolve', icon: 'palette' },
+      { abbr: 'CC', name: 'CapCut', icon: 'scissors' },
+      { abbr: 'Ps', name: 'Photoshop', icon: 'image' },
+      { abbr: 'Ai', name: 'Illustrator', icon: 'pen' },
+      { abbr: 'Au', name: 'Audition', icon: 'waveform' },
+      { abbr: 'Bl', name: 'Blender', icon: 'cube' },
     ],
     sections: [
       {
@@ -200,6 +213,7 @@ export const COURSES = [
     finalProject: 'Final Short Film Project',
     studioAccess: 'Cameras, Lights & Production Floor',
     image: 'images/interior/studio-8.jpg',
+    bgImage: 'images/interior/studio-7.jpg',
     imageAlt: 'Films Edit Post Production Studio entrance at God’s Music MP3',
     highlights: [
       'Story development, screenplay writing, shot division & storyboarding',
@@ -207,10 +221,10 @@ export const COURSES = [
       'Location scouting, budgeting, editing workflow & sound design',
     ],
     tools: [
-      { abbr: 'SC', name: 'Screenplay' },
-      { abbr: 'CM', name: 'Cinematography' },
-      { abbr: 'ED', name: 'Film Edit' },
-      { abbr: 'SD', name: 'Sound Design' },
+      { abbr: 'SC', name: 'Screenplay', icon: 'script' },
+      { abbr: 'CM', name: 'Cinematography', icon: 'camera' },
+      { abbr: 'ED', name: 'Film Edit', icon: 'scissors' },
+      { abbr: 'SD', name: 'Sound Design', icon: 'waveform' },
     ],
     sections: [
       {
@@ -267,6 +281,7 @@ export const COURSES = [
     finalProject: 'Pilot Episode & Official Trailer',
     studioAccess: 'End-to-End Studio Production Pipeline',
     image: 'images/about-studio.jpg',
+    bgImage: 'images/instruments.jpg',
     imageAlt: 'Post-production console room at God’s Music MP3',
     highlights: [
       'Concept development, episode planning, character arcs & casting',
@@ -274,10 +289,10 @@ export const COURSES = [
       'Editing, background score, trailer cut & OTT delivery basics',
     ],
     tools: [
-      { abbr: 'EP', name: 'Episodes' },
-      { abbr: 'BG', name: 'Budgeting' },
-      { abbr: 'TR', name: 'Trailers' },
-      { abbr: 'OT', name: 'OTT Delivery' },
+      { abbr: 'EP', name: 'Episodes', icon: 'layers' },
+      { abbr: 'BG', name: 'Budgeting', icon: 'script' },
+      { abbr: 'TR', name: 'Trailers', icon: 'film' },
+      { abbr: 'OT', name: 'OTT Delivery', icon: 'tv' },
     ],
     sections: [
       {
@@ -336,6 +351,7 @@ export const COURSES = [
     finalProject: 'Original Written & Composed Song',
     studioAccess: 'Harmonium, Piano & Vocal Room',
     image: 'images/instruments/harmonium.jpg',
+    bgImage: 'images/instruments/flute.jpg',
     imageAlt: 'Classical harmonium inside God’s Music MP3 live room',
     highlights: [
       'Hindi, Bollywood, Romantic, Sad, Rap & Punjabi songwriting styles',
@@ -343,10 +359,10 @@ export const COURSES = [
       'Song arrangement, background score writing & copyright basics',
     ],
     tools: [
-      { abbr: 'LY', name: 'Lyrics' },
-      { abbr: 'HK', name: 'Hook Lines' },
-      { abbr: 'CH', name: 'Chords' },
-      { abbr: 'CR', name: 'Copyright' },
+      { abbr: 'LY', name: 'Lyrics', icon: 'pen' },
+      { abbr: 'HK', name: 'Hook Lines', icon: 'music' },
+      { abbr: 'CH', name: 'Chords', icon: 'keys' },
+      { abbr: 'CR', name: 'Copyright', icon: 'shield' },
     ],
     sections: [
       {
@@ -394,6 +410,7 @@ export const COURSES = [
     finalProject: '5 Real Production Credits',
     studioAccess: 'Full Audio & Video Production House',
     image: 'images/interior/studio-2.jpg',
+    bgImage: 'images/interior/studio-5.jpg',
     imageAlt: 'Hands on MIDI controller and studio setup at God’s Music MP3',
     highlights: [
       'Live music video, short film, podcast, ad & documentary shoots',
@@ -401,10 +418,10 @@ export const COURSES = [
       'Feature films, corporate films, OTT series, VFX & color grading',
     ],
     tools: [
-      { abbr: 'MV', name: 'Music Video' },
-      { abbr: 'SF', name: 'Short Film' },
-      { abbr: 'AD', name: 'Ad Shoot' },
-      { abbr: 'FX', name: 'VFX & Grade' },
+      { abbr: 'MV', name: 'Music Video', icon: 'music' },
+      { abbr: 'SF', name: 'Short Film', icon: 'camera' },
+      { abbr: 'AD', name: 'Ad Shoot', icon: 'film' },
+      { abbr: 'FX', name: 'VFX & Grade', icon: 'spark' },
     ],
     sections: [
       {

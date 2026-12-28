@@ -4935,3 +4935,308 @@ body.is-medallion-intro .slot-cta-block {
   font-size: clamp(1.8rem, 3vw, 2.5rem);
   line-height: 1.12;
 }
+
+/* ==========================================================================
+   Amber & Dark Honey Palette + Unique Course Background & Rich Tool Icons
+   ========================================================================== */
+.raj-heritage-surface,
+.batches-banner,
+.admissions-section,
+.course-page-body {
+  background-color: #1c1206;
+  background-image:
+    radial-gradient(rgba(240, 169, 41, 0.09) 1px, transparent 0),
+    radial-gradient(rgba(10, 6, 2, 0.45) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+.course-page-body {
+  position: relative;
+}
+
+.course-page-body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--course-bg-url);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.09;
+  filter: sepia(0.55) saturate(1.15) blur(1px);
+  pointer-events: none;
+}
+
+.course-page-body > header,
+.course-page-body > main,
+.course-page-body > footer {
+  position: relative;
+  z-index: 1;
+}
+
+.raj-heritage-hero {
+  background: linear-gradient(180deg, rgba(28, 18, 6, 0.88) 0%, rgba(46, 28, 9, 0.82) 55%, rgba(28, 18, 6, 0.96) 100%);
+  border-bottom: 1px solid rgba(240, 169, 41, 0.35);
+}
+
+.course-hero-bg-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.28;
+  filter: sepia(0.45) saturate(1.2) contrast(1.06);
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.course-hero-bg-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(24, 14, 4, 0.94) 0%,
+    rgba(36, 22, 7, 0.78) 52%,
+    rgba(24, 14, 4, 0.68) 100%
+  );
+}
+
+.raj-sun-backdrop {
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(245, 193, 86, 0.45) 0%,
+    rgba(217, 138, 22, 0.26) 48%,
+    rgba(166, 98, 10, 0.06) 76%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 0 18px rgba(240, 169, 41, 0.08),
+    0 0 0 40px rgba(217, 138, 22, 0.04);
+}
+
+.courses-head .raj-royal-heading,
+.course-syllabus-head h2 {
+  color: #f5c156;
+  text-shadow: 0 2px 18px rgba(217, 138, 22, 0.28);
+}
+
+.raj-crest-badge,
+.raj-heritage-hero .course-hero-badge {
+  background: rgba(28, 18, 6, 0.9);
+  border-color: rgba(240, 169, 41, 0.55);
+  color: #f5c156;
+}
+
+.raj-ornate-border,
+.course-mod-card,
+.course-other-card {
+  border-color: rgba(240, 169, 41, 0.44);
+  box-shadow:
+    inset 0 0 0 3px #1c1206,
+    inset 0 0 0 4px rgba(240, 169, 41, 0.22),
+    0 18px 46px rgba(0, 0, 0, 0.5);
+}
+
+.cc-card.raj-ornate-border,
+.cc-bottom,
+.course-meta-grid.raj-ornate-border,
+.course-mod-card,
+.course-other-card {
+  background: #241607;
+}
+
+.cc-top--jharokha {
+  background: linear-gradient(145deg, #faefd6 0%, #e7c888 55%, #cf952f 100%);
+}
+
+.cc-top--jharokha .cc-badge {
+  background: #241607;
+  color: #f5c156;
+  border-color: rgba(240, 169, 41, 0.5);
+}
+
+.cc-check-mark,
+.course-mod-role,
+.course-topic-sign,
+.course-other-cta,
+.batch-meta {
+  color: #f5c156;
+}
+
+.course-meta-label,
+.cc-project-label,
+.course-mod-step,
+.course-topic-num,
+.adm-eyebrow {
+  color: #f0a929;
+}
+
+.cc-btn--beige,
+.course-enquire-top,
+.adm-submit-btn,
+.batch-btn--beige,
+.raj-heritage-hero .course-cta-primary,
+.raj-chip.is-active,
+.adm-tab.is-active {
+  background: linear-gradient(135deg, #f5c156 0%, #d98a16 100%);
+  color: #1c1206;
+  border: 0;
+  box-shadow: 0 4px 0 #7a4906, 0 10px 22px rgba(217, 138, 22, 0.28);
+}
+
+.cc-btn--beige:hover,
+.course-enquire-top:hover,
+.adm-submit-btn:hover,
+.batch-btn--beige:hover,
+.raj-heritage-hero .course-cta-primary:hover {
+  box-shadow: 0 6px 0 #7a4906, 0 16px 28px rgba(240, 169, 41, 0.36);
+}
+
+/* Rich Tool Chips with SVG Icons under Enquire Now */
+.course-tools-block {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.course-tools-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f5c156;
+}
+
+.course-hero-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.cs-tool-chip--rich {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.48rem 0.85rem 0.48rem 0.55rem;
+  border-radius: 11px;
+  background: rgba(36, 22, 7, 0.86);
+  border: 1px solid rgba(240, 169, 41, 0.42);
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.cs-tool-chip--rich:hover {
+  transform: translateY(-2px);
+  border-color: #f5c156;
+  background: rgba(56, 34, 11, 0.94);
+}
+
+.cs-tool-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(245, 193, 86, 0.22), rgba(217, 138, 22, 0.32));
+  border: 1px solid rgba(245, 193, 86, 0.45);
+  color: #f5c156;
+  flex-shrink: 0;
+}
+
+.cs-tool-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.cs-tool-meta strong {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #faefd6;
+}
+
+.cs-tool-meta small {
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: #e7cfa0;
+  text-transform: uppercase;
+}
+
+.course-mod-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  background: linear-gradient(135deg, #f5c156 0%, #d98a16 100%);
+  color: #1c1206;
+  padding: 0 0.72rem;
+  height: 2.3rem;
+}
+
+.course-mod-code svg {
+  width: 15px;
+  height: 15px;
+}
+
+.course-hero-media.jharokha-arch {
+  background: linear-gradient(145deg, #f5c156 0%, #d98a16 100%);
+}
+
+.course-meta-strip {
+  background: #1c1206;
+}
+
+.course-jump-bar {
+  background: #221506;
+  border-bottom: 1px solid rgba(240, 169, 41, 0.22);
+}
+
+.course-other-section {
+  background: #180f05;
+  border-top: 1px solid rgba(240, 169, 41, 0.24);
+}
+
+.course-other-card {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.course-other-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(240, 169, 41, 0.26);
+}
+
+.course-other-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.course-other-card:hover .course-other-thumb img {
+  transform: scale(1.06);
+}
+
+.course-other-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.15rem 1.25rem 1.25rem;
+  flex: 1;
+}
+
+.batch-pane--dark,
+.admissions-form-pane {
+  background: #241607;
+}
+
+.batch-pane--beige,
+.admissions-desk-pane {
+  background: linear-gradient(155deg, #faefd6 0%, #e7c888 58%, #cf952f 100%);
+}
