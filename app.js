@@ -1121,6 +1121,319 @@ function initAccordionGallery() {
   });
 }
 
+function initAcademyModal() {
+  const modal = document.querySelector('[data-raj-modal]');
+  const closeBtn = modal?.querySelector('[data-raj-close]');
+  const bookBtn = modal?.querySelector('[data-raj-book]');
+  const badgeEl = modal?.querySelector('[data-raj-modal-badge]');
+  const titleEl = modal?.querySelector('[data-raj-modal-title]');
+  const subEl = modal?.querySelector('[data-raj-modal-subtitle]');
+  const bodyEl = modal?.querySelector('[data-raj-modal-body]');
+  const triggers = document.querySelectorAll('[data-raj-open]');
+  if (!modal || !bodyEl || !triggers.length) return;
+
+  const DATA = {
+    'music-production': {
+      badge: '6 Months Validity · Certified Course · 100% Guaranteed',
+      title: 'Music Production Course',
+      subtitle: 'Complete studio training with free instrument learning included (Harmonium, Piano, Guitar, Tabla & Flute).',
+      groups: [
+        {
+          heading: 'Module 1 – Introduction to Music Production',
+          items: [
+            'Introduction to Music Industry',
+            'Basics of Sound & Audio Engineering',
+            'Music Theory & Musical Instruments (Free Included)',
+            'Rhythm, Beats & Tempo',
+            'Introduction to Digital Audio Workstations (DAW)',
+          ],
+        },
+        {
+          heading: 'Module 2 – Professional Music Software Training',
+          items: ['FL Studio', 'Logic Pro', 'Ableton Live', 'Cubase', 'Studio One', 'Pro Tools'],
+        },
+        {
+          heading: 'Module 3 – Beat Making & Music Composition',
+          items: [
+            'Professional Beat Making',
+            'Melody Creation',
+            'Chord Progressions',
+            'Drum Programming',
+            'Bass & Synth Design',
+            'Bollywood Music Production',
+            'Hip-Hop & Trap Production',
+            'Electronic Music Production',
+            'Background Music Composition',
+          ],
+        },
+        {
+          heading: 'Module 4 – Recording & Sound Engineering',
+          items: [
+            'Professional Vocal Recording',
+            'Microphone Techniques',
+            'Audio Interface Setup',
+            'Studio Recording Techniques',
+            'Instrument Recording',
+            'Voice Over Recording',
+            'Sound Design',
+          ],
+        },
+        {
+          heading: 'Module 5 – Mixing & Mastering',
+          items: [
+            'Professional Audio Mixing',
+            'EQ & Compression',
+            'Reverb & Delay',
+            'Vocal Processing',
+            'Stereo Imaging',
+            'Professional Mastering',
+            'Industry-Level Audio Export',
+          ],
+        },
+        {
+          heading: 'Module 6 – Final Professional Project',
+          items: [
+            'Complete Original Song Production',
+            'Vocal Recording',
+            'Arrangement & Composition',
+            'Mixing & Mastering',
+            'Final Music Release Preparation',
+            'Professional Portfolio Development',
+          ],
+        },
+        {
+          heading: 'Module 7 – Free Instrument Learning Included',
+          items: ['Harmonium', 'Piano', 'Guitar', 'Tabla', 'Flute'],
+        },
+      ],
+    },
+    'film-making': {
+      badge: 'Certified Course · 15 Modules',
+      title: 'Film Making & Direction Course',
+      subtitle: 'Complete filmmaking pipeline from script and storyboarding to editing and a final short film project.',
+      groups: [
+        {
+          heading: 'Course Modules',
+          items: [
+            'Introduction to Film Industry',
+            'Film Production Fundamentals',
+            'Script Writing & Screenplay',
+            'Story Development',
+            'Film Direction',
+            'Shot Division & Storyboarding',
+            'Actor Direction',
+            'Cinematography',
+            'Production Planning',
+            'Location Scouting',
+            'Production Management',
+            'Film Editing Workflow',
+            'Background Music & Sound Design',
+            'Film Post Production',
+            'Final Short Film Project',
+          ],
+        },
+      ],
+    },
+    'video-editing': {
+      badge: 'Certified Course · 8 Software Tools',
+      title: 'Video Editing & Graphic Design Course',
+      subtitle: 'Hands-on software training covering editing, VFX, color grading, graphic design, audio, and 3D animation.',
+      table: [
+        ['Adobe Premiere Pro', 'Professional Video Editing'],
+        ['Adobe After Effects', 'VFX & Motion Graphics'],
+        ['DaVinci Resolve', 'Color Grading & Editing'],
+        ['CapCut', 'Social Media Video Editing'],
+        ['Adobe Photoshop', 'Photo Editing & Design'],
+        ['Adobe Illustrator', 'Vector Graphics'],
+        ['Adobe Audition', 'Audio Editing'],
+        ['Blender', '3D Design & Animation'],
+      ],
+    },
+    'ott-production': {
+      badge: 'Certified Course · 17 Modules',
+      title: 'OTT & Web Series Production',
+      subtitle: 'End-to-end training for digital web series, casting, budgeting, shoots, trailers, and OTT delivery.',
+      groups: [
+        {
+          heading: 'Training Modules',
+          items: [
+            'OTT Industry Introduction',
+            'Web Series Concept Development',
+            'Story & Screenplay Writing',
+            'Episode Planning',
+            'Character Development',
+            'Casting & Auditions',
+            'Production Budgeting',
+            'Shooting Schedule',
+            'Camera & Cinematography',
+            'Direction & Acting Coordination',
+            'Video Editing',
+            'Sound Design',
+            'Background Score',
+            'Color Grading',
+            'Post Production',
+            'Trailer & Promotional Content',
+            'OTT Delivery & Distribution Fundamentals',
+          ],
+        },
+      ],
+    },
+    'song-writing': {
+      badge: 'Certified Course · 15 Modules',
+      title: 'Song Writing & Music Composition',
+      subtitle: 'Craft lyrics, hook lines, melodies, chord progressions, arrangements, and learn publishing basics.',
+      groups: [
+        {
+          heading: 'Training Modules',
+          items: [
+            'Hindi Songwriting',
+            'Bollywood Lyrics Writing',
+            'Romantic Song Writing',
+            'Sad & Emotional Song Writing',
+            'Rap & Hip-Hop Lyrics',
+            'Punjabi Songwriting',
+            'Hook Line Creation',
+            'Melody Writing',
+            'Music Composition',
+            'Chord Progressions',
+            'Song Structure',
+            'Vocal Melody Development',
+            'Song Arrangement',
+            'Background Score Writing',
+            'Copyright & Music Publishing Basics',
+          ],
+        },
+      ],
+    },
+    'practical-projects': {
+      badge: 'Hands-On Studio Shoots · 5 Live Projects',
+      title: 'Practical Projects',
+      subtitle: 'Real production experience with studio cameras, lighting, microphones, and post-production workflow.',
+      groups: [
+        {
+          heading: 'Included Live Shoots',
+          items: [
+            'Music Video Shooting',
+            'Short Film Shooting',
+            'Interview & Podcast Shooting',
+            'Commercial Advertisement Shooting',
+            'Cinematic Documentary Shooting',
+          ],
+        },
+      ],
+    },
+    'production-services': {
+      badge: '100% Guarantee · Certified Capability',
+      title: 'Our Production House Services',
+      subtitle: 'Complete music production, film production, cinematography, VFX, color grading, and post-production.',
+      groups: [
+        {
+          heading: 'A. Music Production Services',
+          items: [
+            'Complete Song Production',
+            'Music Composition',
+            'Music Arrangement',
+            'Background Music',
+            'Film Background Score',
+            'Vocal Recording',
+            'Mixing & Mastering',
+            'Jingles & Advertising Music',
+            'Album & Single Production',
+            'Music Video Production',
+          ],
+        },
+        {
+          heading: 'B. Film & Video Production Services',
+          items: [
+            'Feature Film Production',
+            'Short Film Production',
+            'OTT Web Series Production',
+            'Music Video Production',
+            'Advertisement Films',
+            'Corporate Films',
+            'Documentary Films',
+            'Camera & Cinematography',
+            'Professional Video Editing',
+            'VFX & Motion Graphics',
+            'Color Grading',
+            'Complete Post Production',
+          ],
+        },
+      ],
+    },
+  };
+
+  const openDetails = (key) => {
+    const entry = DATA[key];
+    if (!entry) return;
+    if (badgeEl) badgeEl.textContent = entry.badge;
+    if (titleEl) titleEl.textContent = entry.title;
+    if (subEl) subEl.textContent = entry.subtitle;
+    bodyEl.textContent = '';
+
+    if (entry.groups) {
+      for (const g of entry.groups) {
+        const box = document.createElement('div');
+        box.className = 'raj-mod-group';
+        const h4 = document.createElement('h4');
+        h4.textContent = g.heading;
+        const ul = document.createElement('ul');
+        ul.className = 'raj-mod-list';
+        for (const item of g.items) {
+          const li = document.createElement('li');
+          li.textContent = item;
+          ul.appendChild(li);
+        }
+        box.append(h4, ul);
+        bodyEl.appendChild(box);
+      }
+    }
+
+    if (entry.table) {
+      const box = document.createElement('div');
+      box.className = 'raj-mod-group';
+      const table = document.createElement('table');
+      table.className = 'raj-soft-table';
+      const thead = document.createElement('thead');
+      const headRow = document.createElement('tr');
+      for (const col of ['Software', 'Training']) {
+        const th = document.createElement('th');
+        th.textContent = col;
+        headRow.appendChild(th);
+      }
+      thead.appendChild(headRow);
+      const tbody = document.createElement('tbody');
+      for (const [sw, tr] of entry.table) {
+        const row = document.createElement('tr');
+        const td1 = document.createElement('td');
+        td1.textContent = sw;
+        const td2 = document.createElement('td');
+        td2.textContent = tr;
+        row.append(td1, td2);
+        tbody.appendChild(row);
+      }
+      table.append(thead, tbody);
+      box.appendChild(table);
+      bodyEl.appendChild(box);
+    }
+
+    if (typeof modal.showModal === 'function') modal.showModal();
+  };
+
+  triggers.forEach((btn) => {
+    btn.addEventListener('click', () => openDetails(btn.getAttribute('data-raj-open')));
+  });
+  closeBtn?.addEventListener('click', () => {
+    if (typeof modal.close === 'function') modal.close();
+  });
+  bookBtn?.addEventListener('click', () => {
+    if (typeof modal.close === 'function') modal.close();
+  });
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal && typeof modal.close === 'function') modal.close();
+  });
+}
+
 initSpecularButtons();
 initSlotBooking();
 initMagnets();
@@ -1129,5 +1442,6 @@ initServiceAccordion();
 initScrollExpand();
 initAccordionGallery();
 initCircularCarousel();
+initAcademyModal();
 initFooterYear();
 initOverlayMenu();
