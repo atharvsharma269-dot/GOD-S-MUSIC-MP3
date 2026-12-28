@@ -61,18 +61,11 @@
     href="https://fonts.googleapis.com/css2?family=Agdasima:wght@700&family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,500..700&family=Dancing+Script:wght@700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=2" />
-  <script type="module" src="app.js?v=2"></script>
+  <link rel="stylesheet" href="styles.css?v=3" />
+  <script type="module" src="app.js?v=3"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <div class="slot-cta-block">
-    <span class="slot-heading">Your next project starts here</span>
-    <button type="button" class="book-slot-btn specular-btn" data-slot-open data-specular-btn data-magnet="4">
-      <span class="specular-btn-label">Book your slot</span>
-    </button>
-  </div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -86,8 +79,8 @@
         <a href="#music">Music</a>
         <a href="#services">Services</a>
         <a href="#instruments">Instruments</a>
-        <a href="#academy">Academy</a>
-        <a href="#studio-footer" data-slot-open>Book</a>
+        <a href="#academy">Courses</a>
+        <a href="#admissions">Admissions</a>
       </nav>
 
       <div class="header-actions">
@@ -210,7 +203,7 @@
             “Trust us, we have ink of honey and pen of gold to write your smile and sukun.”
           </blockquote>
           <div class="hero-action">
-            <button type="button" class="btn-primary" data-slot-open data-magnet="6">Book a session</button>
+            <a href="#admissions" class="btn-primary" data-magnet="6">Join a Course</a>
           </div>
         </div>
 
@@ -622,176 +615,122 @@
       </div>
     </section>
 
-    <section id="academy" class="section rajasthani-section" aria-labelledby="academy-heading">
-      <div class="raj-backdrop-pattern" aria-hidden="true"></div>
-      <div class="container raj-inner">
-        <div class="raj-head">
-          <div class="raj-arch-divider" aria-hidden="true">
-            <svg width="160" height="22" viewBox="0 0 160 22" fill="none">
-              <path d="M0 11H58L66 4L80 18L94 4L102 11H160" stroke="#d9a441" stroke-width="1.2" opacity="0.7" />
-              <circle cx="80" cy="11" r="3" fill="#b85d19" stroke="#d9a441" stroke-width="1" />
-            </svg>
-          </div>
-          <p class="raj-eyebrow">Sikar Heritage · Certified Academy &amp; Production House</p>
-          <h2 id="academy-heading" class="raj-title">Academy &amp; Production Capabilities</h2>
-          <p class="raj-subtitle">
-            100% guarantee with certified capability. Click any royal panel to open complete course modules, software training, and production house services.
+    <section id="academy" class="section courses-section" aria-labelledby="academy-heading">
+      <div class="container">
+        <div class="courses-head">
+          <p class="eyebrow">God’s Music MP3 Academy · Certified Courses</p>
+          <h2 id="academy-heading">Our Courses</h2>
+          <p class="courses-subtitle">
+            100% guarantee with certified capability. Click <strong>View course</strong> to open the full syllabus, tools, duration, and practical modules on a dedicated page.
           </p>
-          <div class="raj-meta-strip">
-            <span>6 Months Course Validity</span>
-            <span>Certified Course</span>
-            <span>Hardware Mixing Studio</span>
-            <span>Free Instrument Learning Included</span>
-          </div>
         </div>
 
-        <div class="raj-grid">
-          <button type="button" class="raj-card raj-card--featured" data-raj-open="music-production">
-            <div class="raj-card-art" aria-hidden="true">
-              <svg viewBox="0 0 120 72" fill="none">
-                <rect x="8" y="42" width="104" height="22" rx="4" stroke="#d9a441" stroke-width="1.6" fill="rgba(184,93,25,0.16)" />
-                <path d="M22 42V64M36 42V64M50 42V64M64 42V64M78 42V64M92 42V64" stroke="#f2e4cc" stroke-width="1.2" opacity="0.55" />
-                <rect x="29" y="42" width="8" height="12" rx="1" fill="#d9a441" />
-                <rect x="43" y="42" width="8" height="12" rx="1" fill="#d9a441" />
-                <rect x="71" y="42" width="8" height="12" rx="1" fill="#d9a441" />
-                <rect x="85" y="42" width="8" height="12" rx="1" fill="#d9a441" />
-                <path d="M14 26Q26 6 38 26T62 26T86 26T106 26" stroke="#e2bf55" stroke-width="2" stroke-linecap="round" />
-                <circle cx="60" cy="14" r="3.5" fill="#b85d19" stroke="#f2e4cc" stroke-width="1" />
-              </svg>
-            </div>
-            <div class="raj-card-meta">
-              <span class="raj-badge">6 Months · Certified</span>
-              <span class="raj-count">7 Modules</span>
-            </div>
-            <h3>Music Production Course</h3>
-            <p>FL Studio, Logic Pro, Ableton, Cubase, Studio One &amp; Pro Tools — plus free Harmonium, Piano, Guitar, Tabla &amp; Flute training.</p>
-            <span class="raj-card-cta">Open Full Modules →</span>
-          </button>
+        <div class="courses-grid" data-courses-grid></div>
+      </div>
+    </section>
 
-          <button type="button" class="raj-card" data-raj-open="film-making">
-            <div class="raj-card-art" aria-hidden="true">
-              <svg viewBox="0 0 120 72" fill="none">
-                <rect x="18" y="24" width="66" height="36" rx="5" stroke="#d9a441" stroke-width="1.6" fill="rgba(184,93,25,0.14)" />
-                <polygon points="84,34 106,24 106,58 84,48" stroke="#d9a441" stroke-width="1.6" fill="rgba(217,164,65,0.15)" />
-                <circle cx="38" cy="18" r="9" stroke="#f2e4cc" stroke-width="1.4" opacity="0.7" />
-                <circle cx="60" cy="16" r="11" stroke="#f2e4cc" stroke-width="1.4" opacity="0.7" />
-                <circle cx="51" cy="42" r="9" stroke="#d9a441" stroke-width="1.5" />
-                <circle cx="51" cy="42" r="3" fill="#b85d19" />
-              </svg>
-            </div>
-            <div class="raj-card-meta">
-              <span class="raj-badge">15 Modules</span>
-              <span class="raj-count">Certified</span>
-            </div>
-            <h3>Film Making &amp; Direction</h3>
-            <p>Scriptwriting, direction, cinematography, storyboarding, location scouting, editing workflow &amp; final short film project.</p>
-            <span class="raj-card-cta">Open Full Modules →</span>
-          </button>
-
-          <button type="button" class="raj-card" data-raj-open="video-editing">
-            <div class="raj-card-art" aria-hidden="true">
-              <svg viewBox="0 0 120 72" fill="none">
-                <rect x="14" y="14" width="92" height="32" rx="4" stroke="#d9a441" stroke-width="1.5" fill="rgba(184,93,25,0.14)" />
-                <rect x="14" y="52" width="38" height="8" rx="2" fill="#b85d19" />
-                <rect x="56" y="52" width="50" height="8" rx="2" fill="#d9a441" opacity="0.85" />
-                <line x1="60" y1="10" x2="60" y2="64" stroke="#f2e4cc" stroke-width="1.4" stroke-dasharray="3 2" />
-                <polygon points="52,22 72,30 52,38" fill="#f2e4cc" opacity="0.8" />
-              </svg>
-            </div>
-            <div class="raj-card-meta">
-              <span class="raj-badge">8 Software</span>
-              <span class="raj-count">VFX &amp; 3D</span>
-            </div>
-            <h3>Video Editing &amp; Graphic Design</h3>
-            <p>Premiere Pro, After Effects, DaVinci Resolve, CapCut, Photoshop, Illustrator, Audition &amp; Blender 3D animation.</p>
-            <span class="raj-card-cta">Open Software List →</span>
-          </button>
-
-          <button type="button" class="raj-card" data-raj-open="ott-production">
-            <div class="raj-card-art" aria-hidden="true">
-              <svg viewBox="0 0 120 72" fill="none">
-                <rect x="14" y="12" width="92" height="44" rx="6" stroke="#d9a441" stroke-width="1.6" fill="rgba(184,93,25,0.14)" />
-                <polygon points="52,24 74,34 52,44" stroke="#f2e4cc" stroke-width="1.5" fill="#b85d19" />
-                <line x1="40" y1="62" x2="80" y2="62" stroke="#d9a441" stroke-width="2" stroke-linecap="round" />
-              </svg>
-            </div>
-            <div class="raj-card-meta">
-              <span class="raj-badge">17 Modules</span>
-              <span class="raj-count">Web Series</span>
-            </div>
-            <h3>OTT &amp; Web Series Production</h3>
-            <p>Concept development, episode planning, casting, budgeting, shooting schedule, trailer cut, delivery &amp; OTT distribution.</p>
-            <span class="raj-card-cta">Open Full Modules →</span>
-          </button>
-
-          <button type="button" class="raj-card" data-raj-open="song-writing">
-            <div class="raj-card-art" aria-hidden="true">
-              <svg viewBox="0 0 120 72" fill="none">
-                <path d="M28 56L52 14L72 28L42 58Z" stroke="#d9a441" stroke-width="1.6" fill="rgba(184,93,25,0.18)" />
-                <path d="M20 60H100" stroke="#d9a441" stroke-width="1.2" opacity="0.6" />
-                <circle cx="84" cy="40" r="6" fill="#d9a441" />
-                <path d="M90 40V16L104 20V28L90 24" stroke="#f2e4cc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </div>
-            <div class="raj-card-meta">
-              <span class="raj-badge">15 Modules</span>
-              <span class="raj-count">Lyrics &amp; Score</span>
-            </div>
-            <h3>Song Writing &amp; Composition</h3>
-            <p>Hindi, Bollywood, Punjabi &amp; Rap lyrics, hook line creation, melody, chords, song structure &amp; copyright basics.</p>
-            <span class="raj-card-cta">Open Full Modules →</span>
-          </button>
-
-          <button type="button" class="raj-card" data-raj-open="practical-projects">
-            <div class="raj-card-art" aria-hidden="true">
-              <svg viewBox="0 0 120 72" fill="none">
-                <rect x="20" y="28" width="80" height="32" rx="4" stroke="#d9a441" stroke-width="1.6" fill="rgba(184,93,25,0.15)" />
-                <path d="M20 28L96 12L100 24L24 38Z" stroke="#f2e4cc" stroke-width="1.4" fill="rgba(217,164,65,0.2)" />
-                <path d="M36 25L44 34M56 21L64 30M76 17L84 26" stroke="#d9a441" stroke-width="1.5" />
-                <circle cx="60" cy="45" r="6" stroke="#f2e4cc" stroke-width="1.4" />
-              </svg>
-            </div>
-            <div class="raj-card-meta">
-              <span class="raj-badge">5 Live Shoots</span>
-              <span class="raj-count">Hands-On</span>
-            </div>
-            <h3>Practical Projects</h3>
-            <p>Real studio shoots covering music videos, short films, interviews &amp; podcasts, commercial ads &amp; documentaries.</p>
-            <span class="raj-card-cta">Open Project List →</span>
-          </button>
-
-          <button type="button" class="raj-card raj-card--wide" data-raj-open="production-services">
-            <div class="raj-card-art" aria-hidden="true">
-              <svg viewBox="0 0 160 72" fill="none">
-                <path d="M20 56V34C20 18 44 10 80 10C116 10 140 18 140 34V56" stroke="#d9a441" stroke-width="1.6" fill="rgba(184,93,25,0.14)" />
-                <circle cx="80" cy="36" r="14" stroke="#f2e4cc" stroke-width="1.5" />
-                <path d="M74 30L88 36L74 42Z" fill="#d9a441" />
-                <line x1="12" y1="56" x2="148" y2="56" stroke="#d9a441" stroke-width="1.6" />
-              </svg>
-            </div>
-            <div class="raj-card-meta">
-              <span class="raj-badge">100% Guaranteed</span>
-              <span class="raj-count">Music &amp; Film Production</span>
-            </div>
-            <h3>Production House Services (Certified Capability)</h3>
-            <p>Complete Song Production, Film Background Scores, Vocal Recording, Mixing &amp; Mastering, Feature/Short Films, OTT Web Series, Ads, Corporate &amp; Documentary Films, Cinematography, VFX &amp; Color Grading.</p>
-            <span class="raj-card-cta">View Complete Services →</span>
-          </button>
+    <section id="batches" class="batches-banner" aria-label="Upcoming batches and free demo class">
+      <div class="container batches-split">
+        <div class="batch-pane batch-pane--dark">
+          <span class="batch-eyebrow">God’s Music MP3 · Sikar</span>
+          <h2>Upcoming Batches</h2>
+          <p class="batch-meta">New Monthly Batch · Hardware Mixing Studio</p>
+          <p class="batch-note">Limited seats per batch. Check availability for Music Production, Film Making, Video Editing &amp; OTT courses.</p>
+          <a href="#admissions" class="batch-btn batch-btn--beige" data-admission-tab-link="batch">Check availability ↗</a>
         </div>
+        <div class="batch-pane batch-pane--beige">
+          <span class="batch-eyebrow">Try a Class</span>
+          <h2>Free Demo Class</h2>
+          <p class="batch-note">Choose a course and suggest a day. Visit our Sikar studio to meet faculty and experience the console live.</p>
+          <a href="#admissions" class="batch-btn batch-btn--dark" data-admission-tab-link="demo">Request free demo ↗</a>
+        </div>
+      </div>
+    </section>
 
-        <div class="raj-info-strip">
-          <div>
-            <span class="raj-info-label">Our Projects</span>
-            <a href="https://youtube.com/@godsmusicmp307?si=8fLaeWFM1rhdTQio" target="_blank" rel="noopener noreferrer">@godsmusicmp307 on YouTube</a>
+    <section id="admissions" class="section admissions-section" aria-labelledby="admissions-heading">
+      <div class="container">
+        <div class="admissions-card">
+          <div class="admissions-form-pane">
+            <span class="adm-eyebrow">GOD’S MUSIC MP3 / SIKAR</span>
+            <h2 id="admissions-heading">Admission Form</h2>
+
+            <div class="adm-tabs" role="tablist" aria-label="Inquiry type">
+              <button type="button" class="adm-tab is-active" role="tab" aria-selected="true" data-adm-tab="admission">Admission</button>
+              <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="batch">Batch</button>
+              <button type="button" class="adm-tab" role="tab" aria-selected="false" data-adm-tab="demo">Free demo</button>
+            </div>
+
+            <form class="adm-form" data-adm-form novalidate>
+              <input type="hidden" name="inquiryType" value="Admission" />
+              <label class="field">
+                <span>Full name</span>
+                <input type="text" name="name" required maxlength="120" placeholder="Enter your full name" autocomplete="name" />
+              </label>
+
+              <label class="field">
+                <span>Course</span>
+                <select name="service" required data-adm-course>
+                  <option value="">Choose your course</option>
+                  <option value="Music Production (6 Months)">Music Production (6 Months)</option>
+                  <option value="Video Editing & Graphic Design (6 Months)">Video Editing &amp; Graphic Design (6 Months)</option>
+                  <option value="Film Making & Direction (6 Months)">Film Making &amp; Direction (6 Months)</option>
+                  <option value="OTT & Web Series Production (6 Months)">OTT &amp; Web Series Production (6 Months)</option>
+                  <option value="Song Writing & Composition (3–6 Months)">Song Writing &amp; Composition (3–6 Months)</option>
+                  <option value="Practical Projects & Production Services">Practical Projects &amp; Production Services</option>
+                </select>
+              </label>
+
+              <div class="adm-row-2">
+                <label class="field">
+                  <span>Mobile number</span>
+                  <input type="tel" name="phone" required maxlength="24" placeholder="10-digit number" autocomplete="tel" />
+                </label>
+
+                <label class="field">
+                  <span>Email address</span>
+                  <input type="email" name="email" required maxlength="160" placeholder="you@example.com" autocomplete="email" />
+                </label>
+              </div>
+
+              <div class="adm-row-2">
+                <label class="field">
+                  <span>Preferred date</span>
+                  <input type="date" name="date" required />
+                </label>
+
+                <label class="field">
+                  <span>Preferred time</span>
+                  <input type="time" name="time" required />
+                </label>
+              </div>
+
+              <button type="submit" class="adm-submit-btn">Submit Admission Request ↗</button>
+              <p class="form-status" role="status" aria-live="polite" data-adm-status></p>
+            </form>
           </div>
-          <div>
-            <span class="raj-info-label">Studio &amp; Equipment</span>
-            <strong>Analog Hardware Mixing &amp; Certified Rooms</strong>
-          </div>
-          <div>
-            <span class="raj-info-label">Contact</span>
-            <strong><a href="tel:+911572470225">+91 1572-470225</a> · <a href="mailto:editornitt07@gmail.com">editornitt07@gmail.com</a></strong>
-          </div>
+
+          <aside class="admissions-desk-pane">
+            <span class="desk-eyebrow">Admissions Desk</span>
+            <h3>Need a little guidance?</h3>
+            <p class="desk-copy">Talk to us about courses, free instrument training, batches, or your first studio visit.</p>
+
+            <div class="desk-actions">
+              <a href="tel:+911572470225" class="desk-btn desk-btn--dark">Call now ↗</a>
+              <a href="mailto:editornitt07@gmail.com" class="desk-btn desk-btn--outline">Email studio ↗</a>
+            </div>
+
+            <p class="desk-phone">+91 1572-470225</p>
+
+            <div class="desk-address">
+              <p>Near Police Control Room, Sikar, Rajasthan 332001</p>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=27.608781814575195,75.15176391601562" target="_blank" rel="noopener noreferrer">Open Google Maps ↗</a>
+            </div>
+
+            <div class="desk-socials">
+              <a href="https://www.instagram.com/gods_music_mp3?knvt=MWhrY2xsaGVkNXQyMg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+              <a href="https://youtube.com/@godsmusicmp307?si=8fLaeWFM1rhdTQio" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -822,75 +761,5 @@
       <p class="footer-note">Ink of honey, pen of gold.</p>
     </div>
   </footer>
-  <dialog class="slot-modal" data-slot-modal aria-label="Book your studio slot">
-    <div class="slot-modal-head">
-      <div>
-        <span class="slot-modal-eyebrow">GOD’S MUSIC MP3</span>
-        <h3>Book Your Slot</h3>
-      </div>
-      <button type="button" class="menu-close" data-slot-close aria-label="Close slot booking form">Close</button>
-    </div>
-
-    <form class="slot-form" data-slot-form novalidate>
-      <label class="field">
-        <span>Your Name</span>
-        <input type="text" name="name" required maxlength="120" placeholder="Enter your full name" autocomplete="name" />
-      </label>
-
-      <label class="field">
-        <span>Your Email</span>
-        <input type="email" name="email" required maxlength="160" placeholder="you@example.com" autocomplete="email" />
-      </label>
-
-      <label class="field">
-        <span>Phone Number</span>
-        <input type="tel" name="phone" required maxlength="24" placeholder="+91 98765 43210" autocomplete="tel" />
-      </label>
-
-      <label class="field">
-        <span>Services You Want</span>
-        <select name="service" required>
-          <option value="">Select a service</option>
-          <option value="Learning (Music Production, Editing, Instruments, Studio Making)">Learning (Music Production, Editing, Instruments, Studio Making)</option>
-          <option value="Ad Shoots (Company Ads, Food Videos, 3D Animation, Reels, Branding)">Ad Shoots (Company Ads, Food Videos, 3D Animation, Reels, Branding)</option>
-          <option value="Film, Series & Post Production (OST, Cinematic)">Film, Series &amp; Post Production (OST, Cinematic)</option>
-          <option value="Music Label, Distribution & Artist Management">Music Label, Distribution &amp; Artist Management</option>
-          <option value="Launching Song & Films / Collaboration Work">Launching Song &amp; Films / Collaboration Work</option>
-        </select>
-      </label>
-
-      <div class="slot-datetime-row">
-        <label class="field">
-          <span>Date for the Slot</span>
-          <input type="date" name="date" required />
-        </label>
-
-        <label class="field">
-          <span>Slot Time</span>
-          <input type="time" name="time" required />
-        </label>
-      </div>
-
-      <button type="submit" class="btn-primary btn-full slot-submit-btn">Book Slot</button>
-      <p class="form-status" role="status" aria-live="polite" data-slot-status></p>
-    </form>
-  </dialog>
-  <dialog class="raj-modal" data-raj-modal aria-label="Academy course and service details">
-    <div class="raj-modal-head">
-      <div>
-        <span class="raj-modal-eyebrow" data-raj-modal-badge>Certified Course</span>
-        <h3 data-raj-modal-title>Course Details</h3>
-      </div>
-      <button type="button" class="menu-close raj-modal-close" data-raj-close aria-label="Close details">Close</button>
-    </div>
-    <p class="raj-modal-subtitle" data-raj-modal-subtitle></p>
-    <div class="raj-modal-body" data-raj-modal-body></div>
-    <div class="raj-modal-foot">
-      <button type="button" class="book-slot-btn specular-btn" data-slot-open data-raj-book>
-        <span class="specular-btn-label">Book your slot</span>
-      </button>
-    </div>
-  </dialog>
-
 </body>
 </html>

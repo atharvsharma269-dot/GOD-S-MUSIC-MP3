@@ -3409,3 +3409,1120 @@ body.is-medallion-intro .slot-cta-block {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Courses Grid (#academy) — Beige Top / Dark Obsidian Bottom
+   ========================================================================== */
+.courses-section {
+  background: #0a0a0a;
+  color: #f4ece0;
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+  border-top: 1px solid rgba(227, 211, 188, 0.14);
+}
+
+.courses-head {
+  max-width: 48rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.courses-head .eyebrow {
+  color: #c6a56b;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.courses-head h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  line-height: 0.98;
+  color: #f5ede0;
+  margin: 0 0 0.75rem;
+}
+
+.courses-subtitle {
+  color: rgba(244, 236, 224, 0.76);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.cc-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #121212;
+  border: 1px solid rgba(227, 211, 188, 0.2);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+  animation: courseFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--cc-delay, 0ms);
+}
+
+.cc-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(226, 191, 85, 0.5);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.6);
+}
+
+.cc-top {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(130px, 0.85fr);
+  gap: 1.1rem;
+  align-items: center;
+  padding: clamp(1.35rem, 2.6vw, 1.9rem);
+  background: linear-gradient(135deg, #ede2d1 0%, #dfc9a8 58%, #cbb48c 100%);
+  color: #16130f;
+  overflow: hidden;
+}
+
+.cc-top-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  z-index: 1;
+}
+
+.cc-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.7rem;
+  border-radius: 6px;
+  background: #16130f;
+  color: #ede2d1;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cc-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0.03em;
+  color: #14110d;
+  margin: 0;
+}
+
+.cc-tagline {
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: rgba(22, 19, 15, 0.82);
+  margin: 0;
+}
+
+.cc-photo-wrap {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.cc-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid rgba(22, 19, 15, 0.22);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+  transform: rotate(2.5deg);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cc-card:hover .cc-photo {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.cc-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: clamp(1.3rem, 2.5vw, 1.8rem);
+  background: #121212;
+  color: #ede2d1;
+  flex: 1;
+}
+
+.cc-checks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.58rem;
+}
+
+.cc-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: rgba(237, 226, 209, 0.88);
+}
+
+.cc-check-mark {
+  color: #e2bf55;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.cc-tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.cc-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.65rem 0.35rem;
+  border-radius: 10px;
+  background: rgba(237, 226, 209, 0.05);
+  border: 1px solid rgba(237, 226, 209, 0.14);
+  text-align: center;
+}
+
+.cc-tool-abbr {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.18rem;
+  letter-spacing: 0.05em;
+  color: #ede2d1;
+  line-height: 1;
+}
+
+.cc-tool-name {
+  font-size: 0.66rem;
+  color: rgba(237, 226, 209, 0.68);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.cc-project-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed rgba(237, 226, 209, 0.24);
+  margin-top: auto;
+}
+
+.cc-project-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c6a56b;
+}
+
+.cc-project-val {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ede2d1;
+  text-align: right;
+}
+
+.cc-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.72rem 1rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.cc-btn--outline {
+  border: 1px solid rgba(237, 226, 209, 0.28);
+  color: #ede2d1;
+  background: transparent;
+}
+
+.cc-btn--outline:hover {
+  border-color: #ede2d1;
+  background: rgba(237, 226, 209, 0.08);
+  transform: translateY(-1px);
+}
+
+.cc-btn--beige {
+  background: #c6a56b;
+  color: #120f0b;
+  border: 1px solid #c6a56b;
+}
+
+.cc-btn--beige:hover {
+  background: #e3d3bc;
+  border-color: #e3d3bc;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Upcoming Batches / Free Demo Class Split Banner (#batches)
+   ========================================================================== */
+.batches-banner {
+  background: #0a0a0a;
+  padding: 0 0 clamp(2.5rem, 5vw, 4rem);
+}
+
+.batches-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(227, 211, 188, 0.22);
+}
+
+.batch-pane {
+  padding: clamp(2rem, 4vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.batch-pane--dark {
+  background: #141210;
+  color: #f4ece0;
+}
+
+.batch-pane--beige {
+  background: linear-gradient(145deg, #ede2d1 0%, #d8c29e 100%);
+  color: #16130f;
+}
+
+.batch-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.batch-pane h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  line-height: 1;
+  margin: 0;
+}
+
+.batch-meta {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: #e2bf55;
+  margin: 0;
+}
+
+.batch-note {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 32rem;
+  opacity: 0.85;
+}
+
+.batch-btn {
+  margin-top: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.35rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.batch-btn:hover {
+  transform: translateY(-2px);
+}
+
+.batch-btn--beige {
+  background: #c6a56b;
+  color: #120f0b;
+}
+
+.batch-btn--dark {
+  background: #141210;
+  color: #ede2d1;
+}
+
+/* ==========================================================================
+   Admission Form / Admissions Desk (#admissions)
+   ========================================================================== */
+.admissions-section {
+  background: #0a0a0a;
+  padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(4rem, 6vw, 5.5rem);
+}
+
+.admissions-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(227, 211, 188, 0.22);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.admissions-form-pane {
+  background: #141210;
+  color: #f4ece0;
+  padding: clamp(1.8rem, 3.5vw, 3rem);
+}
+
+.adm-eyebrow,
+.desk-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+}
+
+.adm-eyebrow {
+  color: #c6a56b;
+}
+
+.admissions-form-pane h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.4rem, 4vw, 3.3rem);
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  line-height: 0.98;
+  margin: 0 0 1.25rem;
+  color: #f4ece0;
+}
+
+.adm-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  padding: 0.3rem;
+  border-radius: 12px;
+  background: #0b0a09;
+  border: 1px solid rgba(227, 211, 188, 0.14);
+  margin-bottom: 1.4rem;
+}
+
+.adm-tab {
+  padding: 0.62rem 0.5rem;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: rgba(244, 236, 224, 0.72);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.adm-tab.is-active {
+  background: #c6a56b;
+  color: #120f0b;
+}
+
+.adm-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.adm-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.adm-form .field span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(244, 236, 224, 0.85);
+}
+
+.adm-form input,
+.adm-form select {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(227, 211, 188, 0.22);
+  background: #0d0c0a;
+  color: #f4ece0;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.adm-form input:focus,
+.adm-form select:focus {
+  outline: 2px solid rgba(198, 165, 107, 0.6);
+  border-color: #c6a56b;
+}
+
+.adm-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.adm-submit-btn {
+  margin-top: 0.4rem;
+  padding: 0.9rem 1.4rem;
+  border: 0;
+  border-radius: 12px;
+  background: #c6a56b;
+  color: #120f0b;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.adm-submit-btn:hover {
+  background: #e3d3bc;
+  transform: translateY(-1px);
+}
+
+.adm-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.admissions-desk-pane {
+  background: linear-gradient(160deg, #ede2d1 0%, #dfc9a8 60%, #cbb48c 100%);
+  color: #16130f;
+  padding: clamp(1.8rem, 3.5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  justify-content: center;
+}
+
+.desk-eyebrow {
+  color: #4f422e;
+}
+
+.admissions-desk-pane h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.1rem, 3.4vw, 2.9rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 0.98;
+  margin: 0;
+  color: #14110d;
+}
+
+.desk-copy {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(22, 19, 15, 0.84);
+  margin: 0;
+}
+
+.desk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.desk-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.68rem 1.2rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.desk-btn:hover {
+  transform: translateY(-1px);
+}
+
+.desk-btn--dark {
+  background: #141210;
+  color: #ede2d1;
+}
+
+.desk-btn--outline {
+  border: 1px solid rgba(20, 17, 13, 0.4);
+  color: #14110d;
+  background: transparent;
+}
+
+.desk-phone {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  color: #14110d;
+  margin: 0;
+}
+
+.desk-address {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(20, 17, 13, 0.2);
+}
+
+.desk-address p {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  margin: 0 0 0.35rem;
+}
+
+.desk-address a,
+.desk-socials a {
+  color: #14110d;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-underline-offset: 3px;
+}
+
+.desk-socials {
+  display: flex;
+  gap: 1.25rem;
+  padding-top: 0.25rem;
+}
+
+/* ==========================================================================
+   Dedicated Course Detail Page (course.html)
+   ========================================================================== */
+.course-page-body {
+  background: #0a0a0a;
+  color: #f4ece0;
+  min-height: 100vh;
+}
+
+.course-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(227, 211, 188, 0.16);
+}
+
+.course-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+}
+
+.course-back-link,
+.course-enquire-top {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.5rem 0.95rem;
+  border-radius: 9px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.course-back-link {
+  color: #ede2d1;
+  border: 1px solid rgba(237, 226, 209, 0.25);
+}
+
+.course-back-link:hover {
+  background: rgba(237, 226, 209, 0.08);
+}
+
+.course-enquire-top {
+  background: #c6a56b;
+  color: #120f0b;
+}
+
+.course-enquire-top:hover {
+  background: #e3d3bc;
+  transform: translateY(-1px);
+}
+
+.course-hero {
+  background: linear-gradient(135deg, #ede2d1 0%, #dfd0b8 55%, #cbb48c 100%);
+  color: #14110d;
+  padding: clamp(2.8rem, 6vw, 4.8rem) 0;
+}
+
+.course-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: center;
+}
+
+.course-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: courseFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.course-hero-badge {
+  align-self: flex-start;
+  padding: 0.32rem 0.78rem;
+  border-radius: 6px;
+  background: #14110d;
+  color: #ede2d1;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.course-hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 6.2vw, 5.1rem);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: 0.03em;
+  margin: 0;
+  color: #120f0b;
+}
+
+.course-hero-lead {
+  font-size: 1.08rem;
+  line-height: 1.55;
+  color: rgba(18, 15, 11, 0.82);
+  margin: 0;
+  max-width: 38rem;
+}
+
+.course-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.course-cta-primary,
+.course-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.8rem 1.4rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.course-cta-primary {
+  background: #14110d;
+  color: #ede2d1;
+}
+
+.course-cta-secondary {
+  border: 1px solid rgba(20, 17, 13, 0.35);
+  color: #14110d;
+  background: transparent;
+}
+
+.course-hero-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.4rem;
+}
+
+.cs-tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.72rem;
+  border-radius: 8px;
+  background: rgba(20, 17, 13, 0.1);
+  border: 1px solid rgba(20, 17, 13, 0.2);
+}
+
+.cs-tool-abbr {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  color: #14110d;
+}
+
+.cs-tool-chip small {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(20, 17, 13, 0.85);
+}
+
+.course-hero-media {
+  margin: 0;
+  animation: courseFadeUp 0.7s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.course-hero-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 2px solid rgba(20, 17, 13, 0.2);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32);
+}
+
+.course-meta-strip {
+  background: #141210;
+  border-bottom: 1px solid rgba(227, 211, 188, 0.16);
+  padding: 1.5rem 0;
+}
+
+.course-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.course-meta-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c6a56b;
+  margin-bottom: 0.25rem;
+}
+
+.course-meta-grid strong {
+  font-size: 0.96rem;
+  color: #f4ece0;
+}
+
+.course-jump-bar {
+  background: #0f0d0b;
+  border-bottom: 1px solid rgba(227, 211, 188, 0.12);
+}
+
+.course-jump-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 0.85rem 0;
+}
+
+.course-jump-inner a {
+  color: rgba(244, 236, 224, 0.78);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.course-jump-inner a:hover {
+  color: #e2bf55;
+}
+
+.course-syllabus {
+  padding: clamp(3rem, 5vw, 4.5rem) 0;
+}
+
+.course-syllabus-head {
+  margin-bottom: 2rem;
+}
+
+.course-syllabus-head h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  margin: 0.2rem 0 0;
+  color: #f4ece0;
+}
+
+.course-module-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.course-mod-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.55fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1.4rem, 2.8vw, 2.1rem);
+  border-radius: 18px;
+  background: #141210;
+  border: 1px solid rgba(227, 211, 188, 0.18);
+  animation: courseFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 65ms);
+}
+
+.course-mod-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.course-mod-code {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.6rem;
+  height: 2.2rem;
+  padding: 0 0.6rem;
+  border-radius: 8px;
+  background: #ede2d1;
+  color: #14110d;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+}
+
+.course-mod-step {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #c6a56b;
+  margin-top: 0.25rem;
+}
+
+.course-mod-left h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.95rem;
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  line-height: 1.05;
+  margin: 0;
+  color: #f4ece0;
+}
+
+.course-mod-role {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #e2bf55;
+  margin: 0;
+}
+
+.course-mod-summary {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(244, 236, 224, 0.74);
+  margin: 0.25rem 0 0;
+}
+
+.course-topic-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.course-topic-row {
+  border-bottom: 1px solid rgba(227, 211, 188, 0.14);
+}
+
+.course-topic-row:first-child {
+  border-top: 1px solid rgba(227, 211, 188, 0.14);
+}
+
+.course-topic-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 1.5rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 0;
+  background: transparent;
+  border: 0;
+  color: #f4ece0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.course-topic-num {
+  color: #c6a56b;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.course-topic-sign {
+  color: #e2bf55;
+  font-size: 1.15rem;
+  text-align: right;
+}
+
+.course-topic-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.course-topic-detail > p {
+  overflow: hidden;
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(244, 236, 224, 0.72);
+  padding-left: 2.65rem;
+}
+
+.course-topic-row.is-open .course-topic-detail {
+  grid-template-rows: 1fr;
+}
+
+.course-topic-row.is-open .course-topic-detail > p {
+  padding-bottom: 0.85rem;
+}
+
+.course-other-section {
+  background: #0f0d0b;
+  border-top: 1px solid rgba(227, 211, 188, 0.14);
+  padding: clamp(2.8rem, 5vw, 4rem) 0;
+}
+
+.course-other-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.course-other-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.3rem;
+  border-radius: 14px;
+  background: #141210;
+  border: 1px solid rgba(227, 211, 188, 0.18);
+  text-decoration: none;
+  color: #f4ece0;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.course-other-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(226, 191, 85, 0.5);
+}
+
+.course-other-card h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.65rem;
+  margin: 0;
+  color: #ede2d1;
+}
+
+.course-other-card p {
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: rgba(244, 236, 224, 0.72);
+  margin: 0;
+  flex: 1;
+}
+
+.course-other-cta {
+  margin-top: 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #e2bf55;
+}
+
+@keyframes courseFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-card,
+  .course-hero-copy,
+  .course-hero-media,
+  .course-mod-card {
+    animation: none !important;
+  }
+  .cc-photo,
+  .course-topic-detail {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .courses-grid,
+  .batches-split,
+  .admissions-card,
+  .course-hero-grid,
+  .course-mod-card {
+    grid-template-columns: 1fr;
+  }
+
+  .course-meta-grid,
+  .course-other-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .cc-top {
+    grid-template-columns: 1fr;
+  }
+
+  .cc-photo-wrap {
+    justify-content: flex-start;
+  }
+
+  .cc-photo {
+    max-width: 240px;
+    transform: rotate(0deg);
+  }
+
+  .cc-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cc-actions,
+  .adm-row-2,
+  .course-meta-grid,
+  .course-other-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-topbar-inner {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .course-topbar-inner .brand {
+    order: -1;
+    width: 100%;
+    justify-content: center;
+  }
+}
