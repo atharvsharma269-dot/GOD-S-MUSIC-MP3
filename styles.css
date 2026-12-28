@@ -5993,3 +5993,56 @@ body.is-medallion-intro .slot-cta-block {
 .admissions-form-pane .adm-eyebrow {
   color: var(--tone-rust-accent);
 }
+
+/* ==========================================================================
+   Compatible Navy & Forest Green Heritage Accents
+   ========================================================================== */
+:root {
+  --tone-navy-dark: #0b1526;
+  --tone-navy: #142744;
+  --tone-navy-accent: #8ab4f2;
+
+  --tone-forest-dark: #0d2419;
+  --tone-forest: #18422f;
+  --tone-forest-accent: #86d3a7;
+}
+
+/* #batches Split Banner: Deep Navy + Forest Green (distinct from #admissions) */
+.batch-pane--dark {
+  background: linear-gradient(145deg, var(--tone-navy) 0%, var(--tone-navy-dark) 100%);
+  color: #f5ebd6;
+}
+.batch-pane--dark .batch-eyebrow {
+  color: var(--tone-navy-accent);
+}
+.batch-pane--dark .batch-meta {
+  color: var(--tone-mgold-accent);
+}
+
+.batch-pane--beige {
+  background: linear-gradient(145deg, var(--tone-forest) 0%, var(--tone-forest-dark) 100%);
+  color: #f5ebd6;
+}
+.batch-pane--beige .batch-eyebrow {
+  color: var(--tone-forest-accent);
+}
+
+/* course.html Jump Bar & Key Meta Strip harmonious Navy-to-Forest tint */
+.course-jump-bar {
+  background: linear-gradient(90deg, #0e1b30 0%, #141a1d 55%, #102a1e 100%);
+  border-bottom: 1px solid rgba(138, 180, 242, 0.22);
+}
+
+.course-meta-grid.raj-ornate-border {
+  background: linear-gradient(100deg, #101f36 0%, #1c1610 52%, #112b1f 100%);
+}
+
+/* Other Courses grid: include Forest Green & Navy accents cleanly */
+.course-other-grid .course-other-card:nth-child(5n+2) {
+  border-color: rgba(134, 211, 167, 0.45);
+  background: #0f261b;
+}
+.course-other-grid .course-other-card:nth-child(5n+4) {
+  border-color: rgba(138, 180, 242, 0.45);
+  background: #0f1c31;
+}
